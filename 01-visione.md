@@ -1,0 +1,7 @@
+# OraPerOra – Visione
+
+**Applicazione:** OraPerOra è una "banca del tempo" digitale di quartiere. Gli iscritti mettono a disposizione piccole competenze o servizi (ripetizioni, piccole riparazioni, aiuto con lo smartphone, accompagnamento a una visita, traduzioni) e li scambiano con quelli degli altri usando come unica moneta il tempo: un'ora offerta vale un'ora ricevuta, qualunque sia l'attività. L'applicazione tiene traccia del saldo orario di ciascuno e di tutti gli scambi concordati.
+
+**Tipologia di utenti:** gli utenti finali sono i membri della comunità, che possono essere sia offerenti sia richiedenti, da computer o smartphone. È prevista anche la figura del moderatore, che gestisce le categorie di servizio, valuta le segnalazioni e può sospendere account che violano le regole della comunità.
+
+**Ambito benefit e ricadute:** il focus è l'inclusione sociale e il contrasto alla solitudine. Molte competenze utili (compagnia, piccoli aiuti pratici, saper spiegare una cosa a un vicino) non hanno un valore di mercato ma ne hanno uno enorme per chi le riceve. Rendendole scambiabili, OraPerOra permette anche a chi ha poche risorse economiche di accedere a servizi altrimenti costosi e dà un ruolo attivo a categorie spesso escluse dallo scambio economico, come pensionati e studenti. Le ricadute immaginate sono più relazioni di vicinato, minore isolamento e un'economia basata sulla fiducia reciproca invece che sul denaro.
