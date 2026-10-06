@@ -60,10 +60,12 @@ export const OffertePage: React.FC = () => {
 
   return (
     <div className="page-container">
-      <div className="page-hero">
+      {/* Page hero with decorative elements */}
+      <div className="page-hero animate-slide-up">
         <h1 className="page-title">Bacheca delle Competenze</h1>
         <p className="page-lead">
-          Esplora cosa offrono i tuoi vicini di quartiere. Richiedi un servizio in cambio delle tue ore!
+          Esplora cosa offrono i tuoi vicini di quartiere.{' '}
+          Richiedi un servizio in cambio delle tue ore!
         </p>
       </div>
 

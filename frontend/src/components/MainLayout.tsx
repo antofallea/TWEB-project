@@ -1,16 +1,35 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { NavBar } from './NavBar';
 
 export const MainLayout: React.FC = () => {
   const { user, loading } = useAuth();
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Page transition: animate content on route changes
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.classList.remove('page-enter');
+      void mainRef.current.offsetWidth; // reflow
+      mainRef.current.classList.add('page-enter');
+    }
+  });
 
   if (loading) {
     return (
       <div className="loading-screen">
-        <div className="spinner"></div>
-        <p>Caricamento OraPerOra...</p>
+        <div className="loading-logo-wrapper">
+          <span className="loading-logo-icon">⏳</span>
+          <span className="loading-logo-text">OraPerOra</span>
+          <span className="loading-logo-sub">Banca del Tempo</span>
+        </div>
+        <div className="loading-bar-wrap">
+          <div className="loading-bar-fill" />
+        </div>
+        <div className="loading-dots">
+          <span /><span /><span />
+        </div>
       </div>
     );
   }
@@ -22,7 +41,7 @@ export const MainLayout: React.FC = () => {
   return (
     <div className="app-layout">
       <NavBar />
-      <main className="main-content">
+      <main className="main-content" ref={mainRef}>
         <Outlet />
       </main>
       <footer className="footer">

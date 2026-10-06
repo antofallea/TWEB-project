@@ -22,9 +22,11 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="offerte-loading">
-        <div className="spinner"></div>
-        <p>Caricamento offerte della comunità...</p>
+      <div className="spinner-center" style={{ flexDirection: 'column', gap: '1rem' }}>
+        <div className="spinner" />
+        <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>
+          Caricamento offerte della comunità…
+        </p>
       </div>
     );
   }
@@ -33,7 +35,9 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
     return (
       <div className="offerte-empty">
         <span className="empty-icon">🔍</span>
-        <h3>Nessuna offerta trovata</h3>
+        <h3 style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--gray-700)' }}>
+          Nessuna offerta trovata
+        </h3>
         <p>Prova a modificare i filtri o la parola chiave di ricerca.</p>
       </div>
     );
@@ -42,16 +46,18 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
   return (
     <div className="lista-offerte-section">
       <div className="lista-offerte-header">
-        <h2>Offerte disponibili ({offerte.length})</h2>
+        <h2>Offerte disponibili</h2>
+        <span className="offerte-count">{offerte.length}</span>
       </div>
 
       <div className="offerte-grid">
-        {offerte.map((offerta) => (
+        {offerte.map((offerta, index) => (
           <CardOfferta
             key={offerta.id}
             offerta={offerta}
             isOwner={offerta.offerenteId === currentUserId}
             onSelect={onSelectOfferta}
+            animationDelay={Math.min(index * 60, 400)}
           />
         ))}
       </div>

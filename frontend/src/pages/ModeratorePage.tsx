@@ -56,7 +56,7 @@ export const ModeratorePage: React.FC = () => {
 
   return (
     <div className="page-container moderatore-page">
-      <div className="page-hero moderatore-hero">
+      <div className="page-hero moderatore-hero animate-slide-up">
         <h1 className="page-title">🛡️ Pannello di Moderazione</h1>
         <p className="page-lead">
           Gestione della sicurezza della comunità, delle segnalazioni e delle categorie di servizio.

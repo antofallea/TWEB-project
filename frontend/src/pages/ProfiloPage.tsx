@@ -15,27 +15,37 @@ export const ProfiloPage: React.FC = () => {
   if (!user) return null;
 
   return (
-    <div className="page-container profilo-page">
-      <div className="profilo-header-card">
+    <div className="page-container">
+      <div className="page-hero animate-slide-up">
+        <h1 className="page-title">Il Mio Profilo</h1>
+        <p className="page-lead">Gestisci il tuo account e pubblica nuove offerte di servizio.</p>
+      </div>
+
+      {/* Profile header card */}
+      <div className="profilo-header-card mb-4">
         <div className="profilo-avatar-big">👤</div>
+
         <div className="profilo-details">
           <h2>{user.nomeCompleto}</h2>
           <p className="username-text">@{user.username}</p>
           <span className={`stato-badge stato-${user.attivo ? 'attivo' : 'sospeso'}`}>
-            {user.attivo ? 'Account Attivo' : 'Account Sospeso'}
+            {user.attivo ? '● Account Attivo' : '● Account Sospeso'}
           </span>
         </div>
 
         <div className="profilo-saldo-box">
-          <span className="saldo-title">Il tuo Saldo Ore</span>
-          <div className="saldo-number">{user.saldoOre.toFixed(1)}<span>h</span></div>
+          <p className="saldo-title">🪙 Il tuo Saldo Ore</p>
+          <div className="saldo-number">
+            {user.saldoOre.toFixed(1)}<span>h</span>
+          </div>
           <p className="saldo-tip">
-            Offri un servizio per accumulare altre ore da spendere nella comunità!
+            Offri un servizio per accumulare ore da spendere nella comunità!
           </p>
         </div>
       </div>
 
-      <div className="profilo-actions-section mt-4">
+      {/* Publish new offer */}
+      <div className="profilo-actions-section animate-slide-up delay-200">
         <FormPubblicaOfferta
           categorie={categorie}
           onSuccess={() => {

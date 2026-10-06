@@ -5,21 +5,30 @@ interface CardOffertaProps {
   offerta: Offerta;
   isOwner: boolean;
   onSelect: (offerta: Offerta) => void;
+  animationDelay?: number;
 }
 
-export const CardOfferta: React.FC<CardOffertaProps> = ({ offerta, isOwner, onSelect }) => {
+export const CardOfferta: React.FC<CardOffertaProps> = ({
+  offerta,
+  isOwner,
+  onSelect,
+  animationDelay = 0,
+}) => {
   return (
-    <div className="offerta-card">
+    <div
+      className="offerta-card animate-slide-up"
+      style={{ animationDelay: `${animationDelay}ms` }}
+    >
       <div className="offerta-card-header">
         <span className="categoria-tag">{offerta.categoriaNome}</span>
-        <span className="ore-tag">⏱️ {offerta.oreStimate}h</span>
+        <span className="ore-tag">⏱ {offerta.oreStimate}h</span>
       </div>
 
       <h3 className="offerta-card-title">{offerta.titolo}</h3>
 
       <p className="offerta-card-desc">
         {offerta.descrizione.length > 130
-          ? `${offerta.descrizione.substring(0, 130)}...`
+          ? `${offerta.descrizione.substring(0, 130)}…`
           : offerta.descrizione}
       </p>
 
@@ -27,7 +36,8 @@ export const CardOfferta: React.FC<CardOffertaProps> = ({ offerta, isOwner, onSe
         <div className="offerente-info">
           <span className="offerente-avatar">👤</span>
           <span className="offerente-name">
-            {offerta.offerenteNome} {isOwner && <em className="badge-tu">(Tu)</em>}
+            {offerta.offerenteNome}
+            {isOwner && <em className="badge-tu"> (Tu)</em>}
           </span>
         </div>
 

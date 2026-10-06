@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 export const NavBar: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   if (!user) return null;
 
@@ -14,7 +21,7 @@ export const NavBar: React.FC = () => {
   };
 
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled ? ' navbar-scrolled' : ''}`}>
       <div className="navbar-container">
         <div className="navbar-brand">
           <span className="brand-logo">⏳</span>
@@ -26,13 +33,13 @@ export const NavBar: React.FC = () => {
           {user.ruolo === 'MEMBRO' && (
             <>
               <NavLink to="/offerte" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-                Esplora Offerte
+                Esplora
               </NavLink>
               <NavLink to="/richieste" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
                 I Miei Scambi
               </NavLink>
               <NavLink to="/storico" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-                Storico Ore
+                Storico
               </NavLink>
               <NavLink to="/profilo" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
                 Profilo
@@ -51,7 +58,7 @@ export const NavBar: React.FC = () => {
           {user.ruolo === 'MEMBRO' && (
             <div className="saldo-badge" title="Il tuo saldo ore attuale">
               <span className="saldo-icon">🪙</span>
-              <span className="saldo-label">Saldo:</span>
+              <span className="saldo-label">Saldo</span>
               <strong className="saldo-val">{user.saldoOre.toFixed(1)}h</strong>
             </div>
           )}

@@ -1,1 +1,6 @@
-/* App-specific custom CSS if needed */
+/* App-level styles — layout and wrapping only */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
