@@ -51,6 +51,14 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="login-container">
+      {/* Decorative animated particles */}
+      <div className="login-particles" aria-hidden="true">
+        <span className="particle particle-1" />
+        <span className="particle particle-2" />
+        <span className="particle particle-3" />
+        <span className="particle particle-4" />
+        <span className="particle particle-5" />
+      </div>
       <div className="login-card">
         <div className="login-header">
           <span className="login-icon">⏳</span>

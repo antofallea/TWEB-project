@@ -3,9 +3,6 @@
    Senior Web Designer / UI-UX Level – Pure CSS + React
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Google Fonts Import ──────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 /* ── Design Tokens ────────────────────────────────────────────────────────── */
 :root {
   /* Brand palette */
@@ -81,7 +78,7 @@
   --radius-full: 9999px;
 
   /* Typography */
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 0.95rem;
@@ -825,6 +822,27 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   pointer-events: none;
 }
+
+/* Floating particles */
+.login-particles {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 15s infinite ease-in-out alternate;
+}
+.particle-1 { width: 12px; height: 12px; top: 15%; left: 10%; animation-duration: 20s; }
+.particle-2 { width: 8px; height: 8px; top: 75%; left: 15%; animation-duration: 18s; animation-delay: 2s; }
+.particle-3 { width: 16px; height: 16px; top: 25%; right: 15%; animation-duration: 22s; animation-delay: 5s; }
+.particle-4 { width: 6px; height: 6px; top: 80%; right: 20%; animation-duration: 16s; animation-delay: 1s; opacity: 0.2; }
+.particle-5 { width: 20px; height: 20px; top: 50%; left: 80%; background: var(--secondary); opacity: 0.1; animation-duration: 25s; }
 
 .login-card {
   background: var(--gray-0);
