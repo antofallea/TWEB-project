@@ -79,42 +79,45 @@ export const StoricoPage: React.FC = () => {
         </div>
       ) : (
         <div className="table-storico animate-slide-up delay-200">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Data e Ora</th>
-                <th>Descrizione</th>
-                <th>Tipo</th>
-                <th className="text-right">Variazione Ore</th>
-              </tr>
-            </thead>
-            <tbody>
-              {storico.map((t) => (
-                <tr key={t.id}>
-                  <td style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>
-                    {new Date(t.timestamp).toLocaleString('it-IT')}
-                  </td>
-                  <td>{t.descrizione}</td>
-                  <td>
-                    <span className={`transazione-badge badge-${t.tipo.toLowerCase()}`}>
-                      {t.tipo}
-                    </span>
-                  </td>
-                  <td
-                    className={`text-right ore-col ${
-                      t.tipo === 'CREDITO' || t.tipo === 'BENVENUTO'
-                        ? 'text-success'
-                        : 'text-danger'
-                    }`}
-                  >
-                    {t.tipo === 'CREDITO' || t.tipo === 'BENVENUTO'
-                      ? `+${t.ore.toFixed(1)}h`
-                      : `-${t.ore.toFixed(1)}h`}
-                  </td>
+          <div className="table-responsive-wrapper">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Data e Ora</th>
+                  <th>Descrizione</th>
+                  <th>Tipo</th>
+                  <th className="text-right">Variazione Ore</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {storico.map((t) => (
+                  <tr key={t.id}>
+                    <td style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)', whiteSpace: 'nowrap' }}>
+                      {new Date(t.timestamp).toLocaleString('it-IT')}
+                    </td>
+                    <td>{t.descrizione}</td>
+                    <td>
+                      <span className={`transazione-badge badge-${t.tipo.toLowerCase()}`}>
+                        {t.tipo}
+                      </span>
+                    </td>
+                    <td
+                      className={`text-right ore-col ${
+                        t.tipo === 'CREDITO' || t.tipo === 'BENVENUTO'
+                          ? 'text-success'
+                          : 'text-danger'
+                      }`}
+                      style={{ whiteSpace: 'nowrap' }}
+                    >
+                      {t.tipo === 'CREDITO' || t.tipo === 'BENVENUTO'
+                        ? `+${t.ore.toFixed(1)}h`
+                        : `-${t.ore.toFixed(1)}h`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

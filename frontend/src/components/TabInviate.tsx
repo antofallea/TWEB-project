@@ -78,8 +78,10 @@ export const TabInviate: React.FC<TabInviateProps> = ({
 
   if (richieste.length === 0) {
     return (
-      <div className="empty-box">
-        <p>Non hai ancora inviato richieste di scambio.</p>
+      <div className="empty-box" role="status" aria-label="Nessuna richiesta inviata">
+        <span className="empty-icon" aria-hidden="true">📤</span>
+        <h4>Nessuna richiesta</h4>
+        <p>Non hai ancora inviato richieste di scambio per le offerte disponibili.</p>
       </div>
     );
   }

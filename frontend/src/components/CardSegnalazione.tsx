@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Segnalazione } from '../types';
 import * as moderazioneApi from '../api/moderazione';
+import { GlowCard } from './GlowCard';
 
 interface CardSegnalazioneProps {
   segnalazione: Segnalazione;
@@ -43,7 +44,7 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
   };
 
   return (
-    <div className={`segnalazione-card segnalazione-${segnalazione.stato.toLowerCase()}`}>
+    <GlowCard className={`segnalazione-card segnalazione-${segnalazione.stato.toLowerCase()}`}>
       <div className="segnalazione-header">
         <div>
           <span className="segnalazione-id">Segnalazione #{segnalazione.id}</span>
@@ -97,6 +98,6 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
           )}
         </div>
       )}
-    </div>
+    </GlowCard>
   );
 };

@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Offerta } from '../types';
 import { CardOfferta } from './CardOfferta';
+import { SkeletonCard } from './SkeletonCard';
+import { Reveal } from './Reveal';
 
 interface ListaOfferteProps {
   offerte: Offerta[];
@@ -9,11 +11,6 @@ interface ListaOfferteProps {
   onSelectOfferta: (offerta: Offerta) => void;
 }
 
-/**
- * Componente ListaOfferte:
- * Fratello di FiltriOfferte all'interno di OffertePage.
- * Riceve dal genitore la lista filtrata e visualizza le tessere delle offerte.
- */
 export const ListaOfferte: React.FC<ListaOfferteProps> = ({
   offerte,
   loading,
@@ -22,19 +19,19 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="spinner-center" style={{ flexDirection: 'column', gap: '1rem' }}>
-        <div className="spinner" />
-        <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>
-          Caricamento offerte della comunità…
-        </p>
+      <div className="offerte-grid">
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard />
       </div>
     );
   }
 
   if (offerte.length === 0) {
     return (
-      <div className="offerte-empty">
-        <span className="empty-icon">🔍</span>
+      <div className="offerte-empty" role="status" aria-label="Nessuna offerta trovata">
+        <span className="empty-icon" aria-hidden="true">🔍</span>
         <h3 style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--gray-700)' }}>
           Nessuna offerta trovata
         </h3>
@@ -52,13 +49,13 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
 
       <div className="offerte-grid">
         {offerte.map((offerta, index) => (
-          <CardOfferta
-            key={offerta.id}
-            offerta={offerta}
-            isOwner={offerta.offerenteId === currentUserId}
-            onSelect={onSelectOfferta}
-            animationDelay={Math.min(index * 60, 400)}
-          />
+          <Reveal key={offerta.id} delay={Math.min(index * 60, 400)}>
+            <CardOfferta
+              offerta={offerta}
+              isOwner={offerta.offerenteId === currentUserId}
+              onSelect={onSelectOfferta}
+            />
+          </Reveal>
         ))}
       </div>
     </div>

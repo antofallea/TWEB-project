@@ -1,20 +1,21 @@
 import React, { useEffect, useRef } from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { NavBar } from './NavBar';
 
 export const MainLayout: React.FC = () => {
   const { user, loading } = useAuth();
   const mainRef = useRef<HTMLElement>(null);
+  const location = useLocation();
 
-  // Page transition: animate content on route changes
+  // Page transition: animate content only on route changes
   useEffect(() => {
     if (mainRef.current) {
       mainRef.current.classList.remove('page-enter');
       void mainRef.current.offsetWidth; // reflow
       mainRef.current.classList.add('page-enter');
     }
-  });
+  }, [location.pathname]);
 
   if (loading) {
     return (

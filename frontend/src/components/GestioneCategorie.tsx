@@ -93,34 +93,36 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
 
       <div className="categorie-list-card mt-3">
         <h3>Elenco Categorie Attive ({categorie.length})</h3>
-        <table className="table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nome</th>
-              <th>Descrizione</th>
-              <th>Azioni</th>
-            </tr>
-          </thead>
-          <tbody>
-            {categorie.map((c) => (
-              <tr key={c.id}>
-                <td>{c.id}</td>
-                <td><strong>{c.nome}</strong></td>
-                <td>{c.descrizione || '-'}</td>
-                <td>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm text-danger"
-                    onClick={() => handleEliminaCategoria(c.id)}
-                  >
-                    Elimina
-                  </button>
-                </td>
+        <div className="table-responsive-wrapper">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Descrizione</th>
+                <th>Azioni</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {categorie.map((c) => (
+                <tr key={c.id}>
+                  <td>{c.id}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}><strong>{c.nome}</strong></td>
+                  <td>{c.descrizione || '-'}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm text-danger"
+                      onClick={() => handleEliminaCategoria(c.id)}
+                    >
+                      Elimina
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

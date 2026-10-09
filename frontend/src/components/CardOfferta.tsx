@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Offerta } from '../types';
+import { GlowCard } from './GlowCard';
 
 interface CardOffertaProps {
   offerta: Offerta;
@@ -15,8 +16,8 @@ export const CardOfferta: React.FC<CardOffertaProps> = ({
   animationDelay = 0,
 }) => {
   return (
-    <div
-      className="offerta-card animate-slide-up"
+    <GlowCard
+      className="offerta-card"
       style={{ animationDelay: `${animationDelay}ms` }}
     >
       <div className="offerta-card-header">
@@ -49,6 +50,6 @@ export const CardOfferta: React.FC<CardOffertaProps> = ({
           {isOwner ? 'Vedi dettagli' : 'Richiedi servizio'}
         </button>
       </div>
-    </div>
+    </GlowCard>
   );
 };

@@ -42,11 +42,11 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div className="modal-header">
           <div>
             <span className="categoria-tag">{offerta.categoriaNome}</span>
-            <h2 className="modal-title">{offerta.titolo}</h2>
+            <h2 id="modal-title" className="modal-title">{offerta.titolo}</h2>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Chiudi">
             &times;

@@ -44,8 +44,10 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
 
   if (richieste.length === 0) {
     return (
-      <div className="empty-box">
-        <p>Non hai ancora ricevuto richieste per i tuoi servizi.</p>
+      <div className="empty-box" role="status" aria-label="Nessuna richiesta ricevuta">
+        <span className="empty-icon" aria-hidden="true">📥</span>
+        <h4>Nessuna richiesta in ingresso</h4>
+        <p>Non hai ancora ricevuto richieste per i tuoi servizi. Rendi le tue offerte più accattivanti!</p>
       </div>
     );
   }
