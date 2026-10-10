@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { GlowCard } from './GlowCard';
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
@@ -51,15 +52,18 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="login-container">
-      {/* Decorative animated particles */}
+      {/* Decorative animated particles with 3 depth planes */}
       <div className="login-particles" aria-hidden="true">
         <span className="particle particle-1" />
         <span className="particle particle-2" />
         <span className="particle particle-3" />
         <span className="particle particle-4" />
         <span className="particle particle-5" />
+        <span className="particle particle-6" />
+        <span className="particle particle-7" />
+        <span className="particle particle-8" />
       </div>
-      <div className="login-card">
+      <GlowCard className="login-card">
         <div className="login-header">
           <span className="login-icon">⏳</span>
           <h1>OraPerOra</h1>
@@ -133,7 +137,7 @@ export const LoginPage: React.FC = () => {
             </button>
           </div>
         </div>
-      </div>
+      </GlowCard>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
+import { GlowCard } from './GlowCard';
 
 interface GestioneCategorieProps {
   categorie: Categoria[];
@@ -54,7 +55,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
 
   return (
     <div className="gestione-categorie">
-      <div className="categorie-form-card">
+      <GlowCard className="categorie-form-card">
         <h3>➕ Nuova Categoria di Servizio</h3>
         {success && <div className="alert alert-success">{success}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
@@ -89,9 +90,9 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             {loading ? 'Creazione in corso...' : 'Aggiungi Categoria'}
           </button>
         </form>
-      </div>
+      </GlowCard>
 
-      <div className="categorie-list-card mt-3">
+      <GlowCard className="categorie-list-card mt-3">
         <h3>Elenco Categorie Attive ({categorie.length})</h3>
         <div className="table-responsive-wrapper">
           <table className="table">
@@ -123,7 +124,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             </tbody>
           </table>
         </div>
-      </div>
+      </GlowCard>
     </div>
   );
 };

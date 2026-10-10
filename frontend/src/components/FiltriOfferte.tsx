@@ -28,14 +28,27 @@ export const FiltriOfferte: React.FC<FiltriOfferteProps> = ({
       <div className="filtri-grid">
         <div className="form-group filtro-search">
           <label htmlFor="search-input">Cerca per parola chiave</label>
-          <input
-            id="search-input"
-            type="text"
-            className="form-control"
-            placeholder="Es. matematica, riparazioni, inglese..."
-            value={searchTerm}
-            onChange={(e) => onSearchChange(e.target.value)}
-          />
+          <div className="search-input-wrapper">
+            <input
+              id="search-input"
+              type="text"
+              className="form-control"
+              placeholder="Es. matematica, riparazioni, inglese..."
+              value={searchTerm}
+              onChange={(e) => onSearchChange(e.target.value)}
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                className="clear-search-btn"
+                onClick={() => onSearchChange('')}
+                aria-label="Cancella ricerca"
+                title="Cancella ricerca"
+              >
+                ✕
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="form-group filtro-categoria">
@@ -60,7 +73,7 @@ export const FiltriOfferte: React.FC<FiltriOfferteProps> = ({
 
         <div className="filtro-actions">
           <button type="button" className="btn btn-outline" onClick={onReset}>
-            Reimposta filtri
+            ↻ Reimposta filtri
           </button>
         </div>
       </div>

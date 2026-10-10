@@ -60,13 +60,32 @@ export const OffertePage: React.FC = () => {
 
   return (
     <div className="page-container">
-      {/* Page hero with decorative elements */}
-      <div className="page-hero animate-slide-up">
-        <h1 className="page-title">Bacheca delle Competenze</h1>
-        <p className="page-lead">
-          Esplora cosa offrono i tuoi vicini di quartiere.{' '}
-          Richiedi un servizio in cambio delle tue ore!
-        </p>
+      {/* Modern Dashboard Hero with Community Stats */}
+      <div className="dashboard-hero animate-slide-up">
+        <div className="hero-content">
+          <span className="hero-badge-pill">✨ Banca del tempo digitale di comunità</span>
+          <h1 className="hero-headline">
+            Scambia Competenze, <span className="highlight-text">Condividi Valore</span>
+          </h1>
+          <p className="hero-subtext">
+            Nel nostro quartiere un'ora di lezione vale esattamente quanto un'ora di supporto pratico o digitale.
+            Esplora le offerte dei tuoi vicini e valorizza il tempo della comunità!
+          </p>
+          <div className="hero-stats-row">
+            <div className="hero-stat-item">
+              <span className="hero-stat-num">{categorie.length || '6+'}</span>
+              <span className="hero-stat-desc">Categorie Attive</span>
+            </div>
+            <div className="hero-stat-item">
+              <span className="hero-stat-num">1h = 1h</span>
+              <span className="hero-stat-desc">Regola di Equità</span>
+            </div>
+            <div className="hero-stat-item">
+              <span className="hero-stat-num">100%</span>
+              <span className="hero-stat-desc">Scambio Solidale</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Componente Fratello 1: FiltriOfferte */}

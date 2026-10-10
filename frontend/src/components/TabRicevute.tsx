@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { RichiestaScambio } from '../types';
 import * as scambiApi from '../api/scambi';
+import { GlowCard } from './GlowCard';
 
 interface TabRicevuteProps {
   richieste: RichiestaScambio[];
@@ -58,7 +59,7 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
 
       <div className="richieste-list">
         {richieste.map((r) => (
-          <div key={r.id} className="richiesta-card">
+          <GlowCard key={r.id} className="richiesta-card">
             <div className="richiesta-header">
               <div>
                 <h4 className="richiesta-titolo">{r.offertaTitolo}</h4>
@@ -76,6 +77,26 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
               <span className="data-text">
                 Ricevuta il {new Date(r.createdAt).toLocaleDateString('it-IT')}
               </span>
+
+              {/* Visual Exchange Workflow Timeline */}
+              {r.stato !== 'RIFIUTATA' && r.stato !== 'RITIRATA' && (
+                <div className="scambio-timeline" aria-label="Progresso scambio">
+                  <div className={`timeline-step ${r.stato === 'IN_ATTESA' ? 'step-active' : 'step-done'}`}>
+                    <span className="step-dot" />
+                    <span>Richiesta Ricevuta</span>
+                  </div>
+                  <div className={`timeline-line ${r.stato === 'ACCETTATA' || r.stato === 'COMPLETATA' ? 'line-done' : ''}`} />
+                  <div className={`timeline-step ${r.stato === 'ACCETTATA' ? 'step-active' : r.stato === 'COMPLETATA' ? 'step-done' : ''}`}>
+                    <span className="step-dot" />
+                    <span>Accettata</span>
+                  </div>
+                  <div className={`timeline-line ${r.stato === 'COMPLETATA' ? 'line-done' : ''}`} />
+                  <div className={`timeline-step ${r.stato === 'COMPLETATA' ? 'step-done' : ''}`}>
+                    <span className="step-dot" />
+                    <span>Completata</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="richiesta-footer">
@@ -113,7 +134,7 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
                 </div>
               )}
             </div>
-          </div>
+          </GlowCard>
         ))}
       </div>
     </div>

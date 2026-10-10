@@ -1,0 +1,78 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// OraPerOra – SCSS Advanced Motion & Particle Generator
+// ═══════════════════════════════════════════════════════════════════════════
+
+@use 'sass:map';
+@use 'sass:list';
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(26, 107, 60, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(26, 107, 60, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(26, 107, 60, 0);
+  }
+}
+
+@keyframes badge-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6));
+  }
+}
+
+@keyframes timeline-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+// SCSS Loop for procedural particle generation (1 to 10)
+$particle-configs: (
+  (size: 16px, top: 10%, left: 12%, dur: 26s, delay: 0s, opacity: 0.12, blur: 2px, bg: var(--primary)),
+  (size: 8px,  top: 75%, left: 16%, dur: 19s, delay: 2s, opacity: 0.20, blur: 0px, bg: var(--primary)),
+  (size: 20px, top: 22%, right: 14%, dur: 28s, delay: 4s, opacity: 0.10, blur: 2.5px, bg: var(--purple)),
+  (size: 5px,  top: 80%, right: 18%, dur: 15s, delay: 1s, opacity: 0.28, blur: 0px, bg: var(--accent)),
+  (size: 24px, top: 50%, left: 80%, dur: 30s, delay: 3s, opacity: 0.08, blur: 3px, bg: var(--primary-mid)),
+  (size: 10px, top: 65%, left: 35%, dur: 21s, delay: 5s, opacity: 0.16, blur: 0px, bg: var(--accent)),
+  (size: 7px,  top: 36%, left: 48%, dur: 18s, delay: 6s, opacity: 0.24, blur: 0.5px, bg: var(--primary)),
+  (size: 4px,  top: 15%, right: 40%, dur: 14s, delay: 2.5s, opacity: 0.32, blur: 0px, bg: var(--accent)),
+  (size: 12px, top: 88%, left: 60%, dur: 22s, delay: 3.5s, opacity: 0.14, blur: 1px, bg: var(--purple)),
+  (size: 6px,  top: 42%, right: 6%, dur: 16s, delay: 4.5s, opacity: 0.22, blur: 0px, bg: var(--primary))
+);
+
+.ambient-particles-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@for $i from 1 through list.length($particle-configs) {
+  $cfg: list.nth($particle-configs, $i);
+  .particle-#{$i} {
+    width: map.get($cfg, size);
+    height: map.get($cfg, size);
+    opacity: map.get($cfg, opacity);
+    animation-duration: map.get($cfg, dur);
+    animation-delay: map.get($cfg, delay);
+    background: map.get($cfg, bg);
+    @if map.get($cfg, blur) != 0px {
+      filter: blur(map.get($cfg, blur));
+    }
+  }
+}

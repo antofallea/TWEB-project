@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Offerta } from '../types';
 import { FormRichiesta } from './FormRichiesta';
 import { FormSegnalazione } from './FormSegnalazione';
@@ -22,6 +22,17 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const isOwner = currentUserId === offerta.offerenteId;
+
+  // Keyboard accessibility: close on Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   const handleRichiestaSuccess = () => {
     setSuccessMsg('Richiesta inviata con successo! Controlla la sezione "I Miei Scambi".');

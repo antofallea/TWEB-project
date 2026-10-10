@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 export const NavBar: React.FC = () => {
@@ -20,14 +20,16 @@ export const NavBar: React.FC = () => {
     navigate('/login');
   };
 
+  const homePath = user.ruolo === 'MODERATORE' ? '/moderatore' : '/offerte';
+
   return (
     <header className={`navbar${scrolled ? ' navbar-scrolled' : ''}`}>
       <div className="navbar-container">
-        <div className="navbar-brand">
+        <Link to={homePath} className="navbar-brand" title="Vai alla pagina iniziale">
           <span className="brand-logo">⏳</span>
           <span className="brand-title">OraPerOra</span>
           <span className="brand-subtitle">Banca del Tempo</span>
-        </div>
+        </Link>
 
         <nav className="navbar-menu">
           {user.ruolo === 'MEMBRO' && (

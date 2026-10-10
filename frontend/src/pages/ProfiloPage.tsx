@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
 import { FormPubblicaOfferta } from '../components/FormPubblicaOfferta';
+import { GlowCard } from '../components/GlowCard';
 
 export const ProfiloPage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -22,7 +23,7 @@ export const ProfiloPage: React.FC = () => {
       </div>
 
       {/* Profile header card */}
-      <div className="profilo-header-card mb-4">
+      <GlowCard className="profilo-header-card mb-4">
         <div className="profilo-avatar-big">👤</div>
 
         <div className="profilo-details">
@@ -42,7 +43,7 @@ export const ProfiloPage: React.FC = () => {
             Offri un servizio per accumulare ore da spendere nella comunità!
           </p>
         </div>
-      </div>
+      </GlowCard>
 
       {/* Publish new offer */}
       <div className="profilo-actions-section animate-slide-up delay-200">

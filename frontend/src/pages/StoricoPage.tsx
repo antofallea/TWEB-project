@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Transazione } from '../types';
 import * as scambiApi from '../api/scambi';
+import { GlowCard } from '../components/GlowCard';
 
 export const StoricoPage: React.FC = () => {
   const [storico, setStorico] = useState<Transazione[]>([]);
@@ -22,6 +23,14 @@ export const StoricoPage: React.FC = () => {
     .filter((t) => t.tipo === 'DEBITO')
     .reduce((acc, t) => acc + t.ore, 0);
 
+  const [filtroTipo, setFiltroTipo] = useState<'TUTTE' | 'CREDITO' | 'DEBITO'>('TUTTE');
+
+  const storicoFiltrato = storico.filter((t) => {
+    if (filtroTipo === 'CREDITO') return t.tipo === 'CREDITO' || t.tipo === 'BENVENUTO';
+    if (filtroTipo === 'DEBITO') return t.tipo === 'DEBITO';
+    return true;
+  });
+
   return (
     <div className="page-container">
       <div className="page-hero animate-slide-up">
@@ -32,39 +41,49 @@ export const StoricoPage: React.FC = () => {
       </div>
 
       {!loading && storico.length > 0 && (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '1rem',
-            marginBottom: '2rem',
-          }}
-          className="animate-slide-up delay-100"
-        >
-          <div className="card" style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', fontWeight: 700 }}>
-              Ore Guadagnate
-            </p>
-            <p style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--success)', marginTop: '0.25rem' }}>
-              +{totaleCrediti.toFixed(1)}h
-            </p>
-          </div>
-          <div className="card" style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', fontWeight: 700 }}>
-              Ore Spese
-            </p>
-            <p style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--danger)', marginTop: '0.25rem' }}>
-              -{totaleDebiti.toFixed(1)}h
-            </p>
-          </div>
-          <div className="card" style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', fontWeight: 700 }}>
-              Movimenti Totali
-            </p>
-            <p style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--gray-700)', marginTop: '0.25rem' }}>
-              {storico.length}
-            </p>
-          </div>
+        <div className="storico-summary animate-slide-up delay-100">
+          <GlowCard className="stat-card">
+            <span className="stat-icon" aria-hidden="true">📈</span>
+            <p className="stat-label">Ore Guadagnate</p>
+            <p className="stat-value text-success">+{totaleCrediti.toFixed(1)}h</p>
+          </GlowCard>
+          <GlowCard className="stat-card">
+            <span className="stat-icon" aria-hidden="true">📉</span>
+            <p className="stat-label">Ore Spese</p>
+            <p className="stat-value text-danger">-{totaleDebiti.toFixed(1)}h</p>
+          </GlowCard>
+          <GlowCard className="stat-card">
+            <span className="stat-icon" aria-hidden="true">🔄</span>
+            <p className="stat-label">Movimenti Totali</p>
+            <p className="stat-value">{storico.length}</p>
+          </GlowCard>
+        </div>
+      )}
+
+      {!loading && storico.length > 0 && (
+        <div className="flex gap-2 mb-4 flex-wrap items-center animate-slide-up">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">Filtra:</span>
+          <button
+            type="button"
+            className={`btn btn-sm ${filtroTipo === 'TUTTE' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setFiltroTipo('TUTTE')}
+          >
+            Tutte ({storico.length})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${filtroTipo === 'CREDITO' ? 'btn-success' : 'btn-outline'}`}
+            onClick={() => setFiltroTipo('CREDITO')}
+          >
+            Accrediti (+{totaleCrediti.toFixed(1)}h)
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${filtroTipo === 'DEBITO' ? 'btn-danger' : 'btn-outline'}`}
+            onClick={() => setFiltroTipo('DEBITO')}
+          >
+            Addebiti (-{totaleDebiti.toFixed(1)}h)
+          </button>
         </div>
       )}
 
@@ -90,7 +109,7 @@ export const StoricoPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {storico.map((t) => (
+                {storicoFiltrato.map((t) => (
                   <tr key={t.id}>
                     <td style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)', whiteSpace: 'nowrap' }}>
                       {new Date(t.timestamp).toLocaleString('it-IT')}

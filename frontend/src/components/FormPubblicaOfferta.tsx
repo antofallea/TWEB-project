@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
+import { GlowCard } from './GlowCard';
 
 interface FormPubblicaOffertaProps {
   categorie: Categoria[];
@@ -61,7 +62,7 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
   };
 
   return (
-    <div className="pubblica-offerta-card">
+    <GlowCard className="pubblica-offerta-card">
       <h3>📢 Offri una competenza alla comunità</h3>
       <p className="pubblica-subtitle">
         Condividi il tuo tempo e le tue capacità: per ogni ora offerta riceverai un'ora da spendere!
@@ -139,6 +140,6 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
           {loading ? 'Pubblicazione in corso...' : 'Pubblica la tua Offerta'}
         </button>
       </form>
-    </div>
+    </GlowCard>
   );
 };
