@@ -14,6 +14,7 @@ export const CardOfferta: React.FC<CardOffertaProps> = ({
   isOwner,
   onSelect,
   animationDelay = 0,
+}) => {
   const getInitials = (name: string) => {
     const parts = name.trim().split(' ');
     if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
