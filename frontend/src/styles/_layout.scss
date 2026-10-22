@@ -1,0 +1,271 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// OraPerOra – App shell: loading screen, containers, page hero, footer
+// ═══════════════════════════════════════════════════════════════════════════
+
+@use 'mixins' as *;
+
+// ── Brand mark (shared by navbar, login, loader, footer) ───────────────────
+.brand-mark {
+  @include flex-center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--grad-primary);
+  box-shadow: 0 6px 14px -4px rgb(26 107 60 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform var(--dur-slow) var(--ease-spring);
+
+  &--lg {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    font-size: 2.2rem;
+  }
+}
+
+// ── Loading screen ─────────────────────────────────────────────────────────
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--grad-primary-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: var(--z-loader);
+  animation: fade-in 0.3s ease;
+  overflow: hidden;
+
+  &::before { @include blob(520px, rgb(74 222 128 / 0.18)); top: -160px; right: -140px; }
+  &::after  { @include blob(420px, rgb(245 158 11 / 0.12)); bottom: -140px; left: -120px; }
+}
+
+.loading-logo-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: bounce-in 0.6s var(--ease-out) both;
+}
+
+.loading-logo-icon {
+  @include flex-center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 0.5rem;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.4);
+  font-size: 2.6rem;
+  animation: hourglass-flip 2.4s var(--ease-out) infinite;
+}
+
+.loading-logo-text {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+
+.loading-logo-sub {
+  @include eyebrow(rgb(255 255 255 / 0.65));
+  letter-spacing: 0.25em;
+}
+
+.loading-bar-wrap {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  height: 4px;
+  background: rgb(255 255 255 / 0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-400), var(--green-200), var(--green-400));
+  background-size: 200% 100%;
+  border-radius: var(--radius-full);
+  transform-origin: left;
+  animation: loader-bar 1.6s var(--ease-soft) forwards, shimmer 2s linear 0.5s infinite;
+}
+
+.loading-dots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.55);
+    animation: pulse-dot 1.2s ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+// ── Shell ──────────────────────────────────────────────────────────────────
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-bottom: 4rem;
+}
+
+.page-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter);
+
+  @include down(md) { padding: 1.5rem 1rem; }
+  @include down(xs) { padding: 1.1rem 0.85rem; }
+}
+
+// ── Page hero ──────────────────────────────────────────────────────────────
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+  animation: slide-up 0.5s var(--ease-out) both;
+
+  @include down(sm) {
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.page-hero-icon {
+  @include icon-tile(60px, var(--grad-primary), #fff);
+  border-radius: 18px;
+  box-shadow: 0 12px 24px -10px rgb(26 107 60 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+
+  @include down(sm) { @include icon-tile(46px, var(--grad-primary), #fff); }
+}
+
+.page-hero-text { flex: 1; min-width: 0; }
+
+.page-hero-eyebrow {
+  @include eyebrow(var(--primary));
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.page-hero-aside {
+  flex-shrink: 0;
+  @include down(md) { display: none; }
+}
+
+.page-title {
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 0.4rem;
+}
+
+.page-lead {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  max-width: 60ch;
+  line-height: 1.65;
+
+  @include down(sm) { font-size: var(--text-sm); }
+}
+
+// Purple variant, used for moderator surfaces
+.page-hero--purple {
+  .page-hero-icon {
+    background: var(--grad-purple);
+    box-shadow: 0 12px 24px -10px rgb(124 58 237 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .page-hero-eyebrow { color: var(--purple); }
+}
+
+// Section header inside a page
+.section-head {
+  @include flex-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 800;
+  }
+}
+
+// ── Footer ─────────────────────────────────────────────────────────────────
+.footer {
+  position: relative;
+  background: var(--gray-0);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: min(320px, 60%);
+    height: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1.6rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @include down(md) {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.4rem 1rem;
+  }
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  color: var(--gray-800);
+  letter-spacing: -0.02em;
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 0.95rem;
+  }
+}
+
+.footer-motto {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.footer-meta { font-size: var(--text-xs); }

@@ -56,9 +56,9 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
   return (
     <div className="gestione-categorie">
       <GlowCard className="categorie-form-card">
-        <h3>➕ Nuova Categoria di Servizio</h3>
-        {success && <div className="alert alert-success">{success}</div>}
-        {error && <div className="alert alert-danger">{error}</div>}
+        <h3><span aria-hidden="true">➕</span> Nuova Categoria di Servizio</h3>
+        {success && <div className="alert alert-success" role="status">{success}</div>}
+        {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
         <form onSubmit={handleCreaCategoria} className="categorie-form">
           <div className="form-group">
@@ -86,16 +86,16 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             />
           </div>
 
-          <button type="submit" className="btn btn-primary btn-sm" disabled={loading}>
+          <button type="submit" className="btn btn-secondary" disabled={loading} aria-busy={loading}>
             {loading ? 'Creazione in corso...' : 'Aggiungi Categoria'}
           </button>
         </form>
       </GlowCard>
 
-      <GlowCard className="categorie-list-card mt-3">
-        <h3>Elenco Categorie Attive ({categorie.length})</h3>
+      <GlowCard className="categorie-list-card">
+        <h3><span aria-hidden="true">🏷️</span> Elenco Categorie Attive ({categorie.length})</h3>
         <div className="table-responsive-wrapper">
-          <table className="table">
+          <table className="table table--stack">
             <thead>
               <tr>
                 <th>ID</th>
@@ -107,16 +107,16 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             <tbody>
               {categorie.map((c) => (
                 <tr key={c.id}>
-                  <td>{c.id}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}><strong>{c.nome}</strong></td>
-                  <td>{c.descrizione || '-'}</td>
+                  <td><span className="cat-id">{c.id}</span></td>
+                  <td data-label="Nome"><strong>{c.nome}</strong></td>
+                  <td data-label="Descrizione">{c.descrizione || '-'}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     <button
                       type="button"
                       className="btn btn-outline btn-sm text-danger"
                       onClick={() => handleEliminaCategoria(c.id)}
                     >
-                      Elimina
+                      🗑 Elimina
                     </button>
                   </td>
                 </tr>

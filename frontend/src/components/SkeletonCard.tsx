@@ -1,23 +1,18 @@
 import React from 'react';
 
-export const SkeletonCard: React.FC = () => {
-  return (
-    <div className="offerta-card skeleton" style={{ minHeight: '220px' }}>
-      <div className="offerta-card-header">
-        <span className="categoria-tag skeleton">Loading</span>
-        <span className="data-text skeleton">01/01/2023</span>
-      </div>
-      <h3 className="offerta-titolo skeleton">Titolo Offerta Caricamento</h3>
-      <p className="offerta-descrizione skeleton">
-        Descrizione dell'offerta che occupa un paio di righe per mostrare il loading.
-      </p>
-      <div className="offerta-meta skeleton">
-        <span>Nome Cognome</span>
-        <span>2.0 h</span>
-      </div>
-      <div className="offerta-actions skeleton">
-        <button className="btn skeleton">Caricamento</button>
-      </div>
+export const SkeletonCard: React.FC = () => (
+  <div className="offerta-card skeleton-card" aria-hidden="true">
+    <div className="offerta-card-header">
+      <span className="skeleton skeleton-line" style={{ width: '38%' }} />
+      <span className="skeleton skeleton-line" style={{ width: '16%' }} />
     </div>
-  );
-};
+    <span className="skeleton skeleton-line skeleton-line--lg" style={{ width: '82%', marginBottom: '0.6rem' }} />
+    <span className="skeleton skeleton-line" style={{ width: '100%', marginBottom: '0.45rem' }} />
+    <span className="skeleton skeleton-line" style={{ width: '92%', marginBottom: '0.45rem' }} />
+    <span className="skeleton skeleton-line" style={{ width: '60%', marginBottom: '1.4rem' }} />
+    <div className="offerta-card-footer">
+      <span className="skeleton skeleton-line" style={{ width: '40%' }} />
+      <span className="skeleton" style={{ width: 84, height: 30, borderRadius: 6 }} />
+    </div>
+  </div>
+);

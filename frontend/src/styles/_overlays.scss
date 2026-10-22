@@ -1,0 +1,328 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// OraPerOra – Modal dialog & segmented tabs
+// ═══════════════════════════════════════════════════════════════════════════
+
+@use 'mixins' as *;
+
+// ── Modal ──────────────────────────────────────────────────────────────────
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(11 30 20 / 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fade-in var(--dur-base) ease both;
+
+  &.is-closing { animation: fade-out var(--dur-base) ease forwards; }
+
+  @include down(sm) {
+    align-items: flex-end;
+    padding: 0;
+  }
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--gray-0);
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: var(--shadow-xl);
+  animation: scale-in var(--dur-slow) var(--ease-out) both;
+
+  .is-closing & { animation: scale-out var(--dur-base) ease forwards; }
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: var(--gray-200); border: none; }
+
+  @include down(sm) {
+    max-height: 92vh;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    animation: sheet-up var(--dur-slow) var(--ease-out) both;
+
+    .is-closing & { animation: sheet-down var(--dur-base) ease forwards; }
+
+    // Grab handle
+    &::before {
+      content: '';
+      position: sticky;
+      top: 8px;
+      display: block;
+      width: 40px;
+      height: 4px;
+      margin: 8px auto -12px;
+      border-radius: var(--radius-full);
+      background: var(--gray-300);
+      z-index: 3;
+    }
+  }
+}
+
+.modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.6rem 1.75rem 1.25rem;
+  background:
+    linear-gradient(180deg, rgb(240 253 244 / 0.95) 0%, rgb(255 255 255 / 0.97) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+
+  .categoria-tag { margin-bottom: 0.6rem; }
+
+  @include down(md) { padding: 1.4rem 1.25rem 1rem; }
+}
+
+.modal-title {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.modal-close-btn {
+  @include flex-center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--gray-0);
+  color: var(--gray-500);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--dur-slow) var(--ease-spring), background var(--dur-base) ease, color var(--dur-base) ease;
+
+  &:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
+    transform: rotate(90deg);
+  }
+}
+
+.modal-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  @include down(md) { padding: 1.25rem; }
+}
+
+.dettaglio-view { animation: fade-in var(--dur-slow) ease; }
+
+.dettaglio-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  @include down(md) { grid-template-columns: 1fr; }
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--gray-50);
+  border: 1px solid var(--border-soft);
+  transition: border-color var(--dur-base) ease, background var(--dur-base) ease;
+
+  &:hover { border-color: var(--green-200); background: var(--green-50); }
+
+  em { font-style: normal; color: var(--primary); }
+}
+
+.meta-label { @include eyebrow; font-size: 0.64rem; }
+
+.meta-value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.dettaglio-descrizione {
+  margin-bottom: 1.5rem;
+
+  h4 {
+    @include eyebrow(var(--gray-700));
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--gray-600);
+    line-height: 1.75;
+    font-size: var(--text-base);
+    white-space: pre-line;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+
+  @include down(sm) {
+    flex-direction: column-reverse;
+    .btn { width: 100%; }
+  }
+}
+
+.modal-footer-actions {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 1.25rem;
+
+  // The report link sits on the left on wide screens
+  @include up(sm) {
+    .btn-report { margin-right: auto; }
+  }
+}
+
+// Forms rendered inside the modal
+.form-richiesta,
+.form-segnalazione {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--gray-50);
+  border: 1px solid var(--border-soft);
+  animation: slide-up var(--dur-slow) var(--ease-out);
+
+  h4 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+}
+
+.form-segnalazione { background: #fffbfb; border-color: #fde2e2; }
+
+.form-info-text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+  line-height: 1.6;
+}
+
+// Hours stepper preview inside FormRichiesta
+.saldo-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+
+  > div {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--gray-0);
+    border: 1px solid var(--border-soft);
+    text-align: center;
+  }
+
+  span { display: block; @include eyebrow; font-size: 0.6rem; }
+  strong { font-size: var(--text-base); font-variant-numeric: tabular-nums; }
+
+  .is-negative strong { color: var(--danger); }
+  .is-after strong { color: var(--primary); }
+}
+
+// ── Segmented tabs with sliding indicator ─────────────────────────────────
+.tabs-nav {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  margin-bottom: 1.75rem;
+  background: rgb(241 245 249 / 0.9);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  @include hide-scrollbar;
+  animation: slide-down 0.4s var(--ease-out) both;
+
+  @include down(sm) { display: flex; }
+}
+
+.tabs-indicator {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0;
+  width: var(--w, 0);
+  transform: translateX(var(--x, 0));
+  border-radius: calc(var(--radius-lg) - 4px);
+  background: var(--gray-0);
+  box-shadow: var(--shadow-sm), 0 0 0 1px rgb(26 107 60 / 0.08);
+  transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: none;
+  border-radius: calc(var(--radius-lg) - 4px);
+  background: transparent;
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-base) ease;
+
+  &:hover { color: var(--gray-900); }
+
+  &.active { color: var(--primary); }
+
+  .tab-count {
+    min-width: 22px;
+    padding: 0.05rem 0.45rem;
+    border-radius: var(--radius-full);
+    background: var(--gray-200);
+    color: var(--gray-600);
+    font-size: 0.7rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    transition: background var(--dur-base) ease, color var(--dur-base) ease;
+  }
+
+  &.active .tab-count {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  @include down(sm) {
+    padding: 0.6rem 0.8rem;
+    font-size: var(--text-xs);
+  }
+}
+
+.tabs-nav--purple {
+  .tab-btn.active { color: var(--purple); }
+  .tab-btn.active .tab-count { background: var(--purple); }
+}
+
+.tab-pane-container { animation: fade-in 0.35s var(--ease-out) both; }

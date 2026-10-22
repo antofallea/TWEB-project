@@ -60,12 +60,13 @@ export const OffertePage: React.FC = () => {
 
   return (
     <div className="page-container">
-      {/* Modern Dashboard Hero with Community Stats */}
-      <div className="dashboard-hero animate-slide-up">
+      {/* Dashboard hero with community stats and a decorative "1h = 1h" illustration */}
+      <section className="dashboard-hero animate-slide-up" aria-labelledby="hero-title">
         <div className="hero-content">
           <span className="hero-badge-pill">✨ Banca del tempo digitale di comunità</span>
-          <h1 className="hero-headline">
-            Scambia Competenze, <span className="highlight-text">Condividi Valore</span>
+          <h1 id="hero-title" className="hero-headline">
+            {user ? `Ciao ${user.nomeCompleto.split(' ')[0]}, scambia competenze,` : 'Scambia competenze,'}{' '}
+            <span className="highlight-text">condividi valore</span>
           </h1>
           <p className="hero-subtext">
             Nel nostro quartiere un'ora di lezione vale esattamente quanto un'ora di supporto pratico o digitale.
@@ -86,7 +87,26 @@ export const OffertePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-mini-card hero-mini-card--1">
+            <span className="mini-icon">📚</span>
+            <div>
+              <strong>Ripetizioni di inglese</strong>
+              <small>Alice · 1h</small>
+            </div>
+          </div>
+          <div className="hero-coin">1h</div>
+          <div className="hero-mini-card hero-mini-card--3">⇄ scambio equo</div>
+          <div className="hero-mini-card hero-mini-card--2">
+            <span className="mini-icon">🔧</span>
+            <div>
+              <strong>Riparazione bici</strong>
+              <small>Bob · 1h</small>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Componente Fratello 1: FiltriOfferte */}
       <FiltriOfferte
@@ -104,6 +124,7 @@ export const OffertePage: React.FC = () => {
         loading={loading}
         currentUserId={user?.id}
         onSelectOfferta={setSelectedOfferta}
+        onResetFiltri={selectedCatId !== undefined || searchTerm ? handleResetFiltri : undefined}
       />
 
       {/* Modale Dettaglio e Form Richiesta */}

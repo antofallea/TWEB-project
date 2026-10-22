@@ -1,0 +1,147 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// OraPerOra – Storico page: stats, balance bar, filters, ledger table
+// ═══════════════════════════════════════════════════════════════════════════
+
+@use 'mixins' as *;
+
+.storico-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  @include down(md) { grid-template-columns: 1fr 1fr; }
+  @include down(sm) { grid-template-columns: 1fr; }
+}
+
+.stat-card {
+  --tone: var(--primary);
+  --tone-bg: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--grad-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-top);
+  @include card-lift(-3px, var(--shadow-md));
+
+  &--success { --tone: var(--success); --tone-bg: var(--success-light); --glow-color: rgb(22 163 74 / 0.14); }
+  &--danger  { --tone: var(--danger);  --tone-bg: var(--danger-light);  --glow-color: rgb(239 68 68 / 0.12); }
+  &--neutral { --tone: var(--purple);  --tone-bg: var(--purple-light);  --glow-color: var(--purple-glow); }
+
+  @include down(md) {
+    &:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @include down(sm) {
+    &:last-child:nth-child(odd) { grid-column: auto; }
+  }
+}
+
+.stat-icon {
+  @include icon-tile(48px, var(--tone-bg), var(--tone));
+  border-radius: 14px;
+}
+
+.stat-label {
+  @include eyebrow;
+  font-size: 0.65rem;
+  margin-bottom: 0.15rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gray-800);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+// Credits vs debits proportion
+.balance-bar {
+  @include surface(var(--radius-lg), 1rem 1.25rem);
+  margin-bottom: 1.5rem;
+}
+
+.balance-bar-head {
+  @include flex-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gray-600);
+
+  strong { color: var(--gray-900); font-variant-numeric: tabular-nums; }
+}
+
+.balance-track {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--gray-100);
+  overflow: hidden;
+
+  span {
+    height: 100%;
+    transform-origin: left;
+    animation: grow-x 0.9s var(--ease-out) 0.2s both;
+  }
+
+  .is-credit { background: linear-gradient(90deg, var(--green-600), var(--green-400)); }
+  .is-debit  { background: linear-gradient(90deg, #f87171, var(--danger)); }
+}
+
+.storico-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar-label { @include eyebrow; }
+
+.table-storico {
+  background: var(--gray-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.td-date {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: var(--text-xs) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ore-col {
+  font-weight: 800;
+  font-size: var(--text-base) !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.transazione-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.badge-credito   { background: var(--success-light); color: var(--green-800); }
+.badge-debito    { background: var(--danger-light);  color: var(--danger-ink); }
+.badge-benvenuto { background: var(--accent-light);  color: var(--accent-ink); }
+
+.table-empty-row td {
+  text-align: center !important;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}

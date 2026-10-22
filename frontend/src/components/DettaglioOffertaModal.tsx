@@ -1,7 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import type { Offerta } from '../types';
 import { FormRichiesta } from './FormRichiesta';
 import { FormSegnalazione } from './FormSegnalazione';
+import { Avatar } from './Avatar';
+import { formatDate, prefersReducedMotion } from '../utils/ui';
+
+const CLOSE_ANIMATION_MS = 200;
 
 interface DettaglioOffertaModalProps {
   offerta: Offerta;
@@ -21,69 +26,92 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
   const [mode, setMode] = useState<'view' | 'richiesta' | 'segnalazione'>('view');
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  const [closing, setClosing] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   const isOwner = currentUserId === offerta.offerenteId;
 
-  // Keyboard accessibility: close on Escape
+  // Play the exit animation before unmounting
+  const requestClose = useCallback(() => {
+    if (prefersReducedMotion()) {
+      onClose();
+      return;
+    }
+    setClosing(true);
+    window.setTimeout(onClose, CLOSE_ANIMATION_MS);
+  }, [onClose]);
+
+  const requestCloseRef = useRef(requestClose);
   useEffect(() => {
+    requestCloseRef.current = requestClose;
+  }, [requestClose]);
+
+  // Keyboard accessibility (Escape), initial focus and background scroll lock (mount only)
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+    document.body.classList.add('scroll-locked');
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') requestCloseRef.current();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.classList.remove('scroll-locked');
+      previouslyFocused?.focus();
+    };
+  }, []);
 
   const handleRichiestaSuccess = () => {
     setSuccessMsg('Richiesta inviata con successo! Controlla la sezione "I Miei Scambi".');
     setMode('view');
     setTimeout(() => {
       onRichiestaInviata();
-      onClose();
+      requestClose();
     }, 1500);
   };
 
   const handleSegnalazioneSuccess = () => {
     setSuccessMsg('Segnalazione inviata al moderatore.');
     setMode('view');
-    setTimeout(() => {
-      onClose();
-    }, 1500);
+    setTimeout(requestClose, 1500);
   };
 
-  return (
-    <div className="modal-backdrop" onClick={onClose}>
+  return createPortal(
+    <div className={`modal-backdrop${closing ? ' is-closing' : ''}`} onClick={requestClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div className="modal-header">
           <div>
             <span className="categoria-tag">{offerta.categoriaNome}</span>
             <h2 id="modal-title" className="modal-title">{offerta.titolo}</h2>
           </div>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Chiudi">
+          <button ref={closeBtnRef} type="button" className="modal-close-btn" onClick={requestClose} aria-label="Chiudi">
             &times;
           </button>
         </div>
 
         <div className="modal-body">
-          {successMsg && <div className="alert alert-success">{successMsg}</div>}
+          {successMsg && <div className="alert alert-success" role="status">{successMsg}</div>}
 
           {mode === 'view' && (
             <div className="dettaglio-view">
               <div className="dettaglio-meta-grid">
                 <div className="meta-item">
-                  <span className="meta-label">Offerente:</span>
-                  <span className="meta-value">
-                    👤 {offerta.offerenteNome} {isOwner && <em>(Sei tu)</em>}
+                  <span className="meta-label">Offerente</span>
+                  <span className="meta-value flex items-center gap-2">
+                    <Avatar name={offerta.offerenteNome} />
+                    <span>{offerta.offerenteNome} {isOwner && <em>(Sei tu)</em>}</span>
                   </span>
                 </div>
                 <div className="meta-item">
-                  <span className="meta-label">Durata stimata:</span>
+                  <span className="meta-label">Durata stimata</span>
                   <span className="meta-value">⏱️ {offerta.oreStimate} ore</span>
                 </div>
                 <div className="meta-item">
-                  <span className="meta-label">Data pubblicazione:</span>
+                  <span className="meta-label">Pubblicata il</span>
                   <span className="meta-value">
-                    📅 {new Date(offerta.createdAt).toLocaleDateString('it-IT')}
+                    📅 {formatDate(offerta.createdAt)}
                   </span>
                 </div>
               </div>
@@ -97,26 +125,26 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
                 {!isOwner && (
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    onClick={() => setMode('richiesta')}
-                  >
-                    Richiedi questo servizio ({offerta.oreStimate}h)
-                  </button>
-                )}
-
-                {!isOwner && (
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
+                    className="btn btn-ghost btn-sm btn-report"
                     onClick={() => setMode('segnalazione')}
                   >
                     🚩 Segnala al moderatore
                   </button>
                 )}
 
-                <button type="button" className="btn btn-outline" onClick={onClose}>
+                <button type="button" className="btn btn-outline" onClick={requestClose}>
                   Chiudi
                 </button>
+
+                {!isOwner && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setMode('richiesta')}
+                  >
+                    Richiedi questo servizio ({offerta.oreStimate}h)
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -140,6 +168,7 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

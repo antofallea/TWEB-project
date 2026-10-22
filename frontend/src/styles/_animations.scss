@@ -1,65 +1,179 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// OraPerOra – SCSS Advanced Motion & Particle Generator
+// OraPerOra – Keyframes, motion utilities, reveal & skeleton, reduced motion
 // ═══════════════════════════════════════════════════════════════════════════
 
 @use 'sass:map';
 @use 'sass:list';
 
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scale-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes sheet-down {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+@keyframes bounce-in {
+  0%   { transform: scale(0.9); opacity: 0; }
+  60%  { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(14px, -18px) scale(1.06); }
+  66%  { transform: translate(-10px, 10px) scale(0.96); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(28); opacity: 0; } }
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.55; }
+}
+
 @keyframes pulse-ring {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(26, 107, 60, 0.4);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(26, 107, 60, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(26, 107, 60, 0);
-  }
+  0%   { box-shadow: 0 0 0 0 currentColor; }
+  70%  { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-@keyframes badge-glow {
-  0%, 100% {
-    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.3));
-  }
-  50% {
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6));
-  }
+@keyframes loader-bar {
+  0%   { transform: scaleX(0); }
+  60%  { transform: scaleX(0.7); }
+  100% { transform: scaleX(1); }
 }
 
-@keyframes timeline-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.2);
+@keyframes progress-indeterminate {
+  0%   { left: -40%; width: 40%; }
+  60%  { left: 100%; width: 60%; }
+  100% { left: 100%; width: 60%; }
+}
+
+@keyframes hourglass-flip {
+  0%, 40%   { transform: rotate(0deg); }
+  50%, 90%  { transform: rotate(180deg); }
+  100%      { transform: rotate(360deg); }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+// ── Utility animations ─────────────────────────────────────────────────────
+.animate-fade-in  { animation: fade-in  var(--dur-slow) var(--ease-out) both; }
+.animate-slide-up { animation: slide-up 0.5s var(--ease-out) both; }
+.animate-scale-in { animation: scale-in var(--dur-slow) var(--ease-out) both; }
+
+@each $d in (100, 200, 300, 400, 500) {
+  .delay-#{$d} { animation-delay: #{$d}ms; }
+}
+
+// Route transition, re-triggered by MainLayout on pathname change
+// `backwards`: a lingering transform would turn <main> into the containing block of fixed modals
+.page-enter { animation: slide-up 0.45s var(--ease-out) backwards; }
+
+// ── Scroll reveal (IntersectionObserver driven) ────────────────────────────
+.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.6s var(--ease-fluid), transform 0.6s var(--ease-fluid);
+  will-change: opacity, transform;
+  height: 100%;
+
+  &.is-visible {
     opacity: 1;
+    transform: none;
   }
 }
 
-// SCSS Loop for procedural particle generation (1 to 10)
+// ── Skeleton loading ───────────────────────────────────────────────────────
+.skeleton {
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-50) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-xs);
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skeleton-line {
+  display: block;
+  height: 0.8rem;
+  border-radius: var(--radius-full);
+
+  &--lg { height: 1.15rem; }
+}
+
+// ── Ambient particles (procedurally generated) ─────────────────────────────
 $particle-configs: (
-  (size: 16px, top: 10%, left: 12%, dur: 26s, delay: 0s, opacity: 0.12, blur: 2px, bg: var(--primary)),
-  (size: 8px,  top: 75%, left: 16%, dur: 19s, delay: 2s, opacity: 0.20, blur: 0px, bg: var(--primary)),
-  (size: 20px, top: 22%, right: 14%, dur: 28s, delay: 4s, opacity: 0.10, blur: 2.5px, bg: var(--purple)),
-  (size: 5px,  top: 80%, right: 18%, dur: 15s, delay: 1s, opacity: 0.28, blur: 0px, bg: var(--accent)),
-  (size: 24px, top: 50%, left: 80%, dur: 30s, delay: 3s, opacity: 0.08, blur: 3px, bg: var(--primary-mid)),
-  (size: 10px, top: 65%, left: 35%, dur: 21s, delay: 5s, opacity: 0.16, blur: 0px, bg: var(--accent)),
-  (size: 7px,  top: 36%, left: 48%, dur: 18s, delay: 6s, opacity: 0.24, blur: 0.5px, bg: var(--primary)),
-  (size: 4px,  top: 15%, right: 40%, dur: 14s, delay: 2.5s, opacity: 0.32, blur: 0px, bg: var(--accent)),
-  (size: 12px, top: 88%, left: 60%, dur: 22s, delay: 3.5s, opacity: 0.14, blur: 1px, bg: var(--purple)),
-  (size: 6px,  top: 42%, right: 6%, dur: 16s, delay: 4.5s, opacity: 0.22, blur: 0px, bg: var(--primary))
+  (size: 16px, top: 10%, left: 12%, dur: 26s, delay: 0s,   opacity: 0.14, blur: 2px,   bg: var(--primary)),
+  (size: 8px,  top: 75%, left: 16%, dur: 19s, delay: 2s,   opacity: 0.22, blur: 0px,   bg: var(--primary)),
+  (size: 20px, top: 22%, left: 86%, dur: 28s, delay: 4s,   opacity: 0.12, blur: 2.5px, bg: var(--purple)),
+  (size: 6px,  top: 80%, left: 78%, dur: 15s, delay: 1s,   opacity: 0.3,  blur: 0px,   bg: var(--accent)),
+  (size: 26px, top: 50%, left: 80%, dur: 30s, delay: 3s,   opacity: 0.08, blur: 3px,   bg: var(--primary-mid)),
+  (size: 10px, top: 65%, left: 35%, dur: 21s, delay: 5s,   opacity: 0.18, blur: 0px,   bg: var(--accent)),
+  (size: 7px,  top: 36%, left: 48%, dur: 18s, delay: 6s,   opacity: 0.24, blur: 0.5px, bg: var(--primary)),
+  (size: 5px,  top: 15%, left: 60%, dur: 14s, delay: 2.5s, opacity: 0.32, blur: 0px,   bg: var(--accent)),
 );
 
-.ambient-particles-field {
+.particle {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+  border-radius: 50%;
+  animation: drift 20s ease-in-out infinite;
 }
 
 @for $i from 1 through list.length($particle-configs) {
@@ -67,6 +181,8 @@ $particle-configs: (
   .particle-#{$i} {
     width: map.get($cfg, size);
     height: map.get($cfg, size);
+    top: map.get($cfg, top);
+    left: map.get($cfg, left);
     opacity: map.get($cfg, opacity);
     animation-duration: map.get($cfg, dur);
     animation-delay: map.get($cfg, delay);
@@ -74,5 +190,26 @@ $particle-configs: (
     @if map.get($cfg, blur) != 0px {
       filter: blur(map.get($cfg, blur));
     }
+  }
+}
+
+// ── Reduced motion ─────────────────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .particle,
+  .glow-card::before,
+  .skeleton {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

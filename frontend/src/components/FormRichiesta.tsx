@@ -62,7 +62,7 @@ export const FormRichiesta: React.FC<FormRichiestaProps> = ({
         scalate dal tuo saldo solo quando confermerai il completamento effettivo del servizio.
       </p>
 
-      {error && <div className="alert alert-danger">{error}</div>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
       <div className="form-group">
         <label htmlFor="ore-richieste">Ore richieste</label>
@@ -82,11 +82,26 @@ export const FormRichiesta: React.FC<FormRichiestaProps> = ({
         </small>
       </div>
 
+      <div className="saldo-preview" aria-live="polite">
+        <div>
+          <span>Saldo attuale</span>
+          <strong>{userSaldo.toFixed(1)}h</strong>
+        </div>
+        <div>
+          <span>Richieste</span>
+          <strong>−{oreRichieste.toFixed(1)}h</strong>
+        </div>
+        <div className={userSaldo - oreRichieste < 0 ? 'is-negative' : 'is-after'}>
+          <span>Dopo lo scambio</span>
+          <strong>{(userSaldo - oreRichieste).toFixed(1)}h</strong>
+        </div>
+      </div>
+
       <div className="modal-actions">
         <button type="button" className="btn btn-outline" onClick={onCancel} disabled={loading}>
           Annulla
         </button>
-        <button type="submit" className="btn btn-primary" disabled={loading}>
+        <button type="submit" className="btn btn-primary" disabled={loading} aria-busy={loading}>
           {loading ? 'Invio in corso...' : `Invia Richiesta (${oreRichieste}h)`}
         </button>
       </div>

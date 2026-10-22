@@ -4,6 +4,8 @@ import * as scambiApi from '../api/scambi';
 import { useAuth } from '../contexts/AuthContext';
 import { TabRicevute } from '../components/TabRicevute';
 import { TabInviate } from '../components/TabInviate';
+import { PageHero } from '../components/PageHero';
+import { TabsNav } from '../components/TabsNav';
 
 /**
  * RichiestePage:
@@ -53,31 +55,24 @@ export const RichiestePage: React.FC = () => {
 
   return (
     <div className="page-container richieste-page">
-      <div className="page-hero">
-        <h1 className="page-title">I Miei Scambi</h1>
-        <p className="page-lead">
-          Segui le richieste ricevute sui tuoi servizi e quelle che hai inviato ad altri membri.
-        </p>
-      </div>
+      <PageHero
+        icon="🔄"
+        eyebrow="Scambi di tempo"
+        title="I Miei Scambi"
+        lead="Segui le richieste ricevute sui tuoi servizi e quelle che hai inviato ad altri membri."
+      />
 
-      <div className="tabs-nav">
-        <button
-          type="button"
-          className={`tab-btn ${activeTab === 'ricevute' ? 'active' : ''}`}
-          onClick={() => setActiveTab('ricevute')}
-        >
-          📥 Richieste Ricevute ({ricevute.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${activeTab === 'inviate' ? 'active' : ''}`}
-          onClick={() => setActiveTab('inviate')}
-        >
-          📤 Richieste Inviate ({inviate.length})
-        </button>
-      </div>
+      <TabsNav
+        label="Tipo di richieste"
+        active={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'ricevute', label: 'Richieste Ricevute', icon: '📥', count: ricevute.length },
+          { id: 'inviate', label: 'Richieste Inviate', icon: '📤', count: inviate.length },
+        ]}
+      />
 
-      <div className="tab-pane-container">
+      <div className="tab-pane-container" role="tabpanel" key={activeTab}>
         {activeTab === 'ricevute' ? (
           <TabRicevute
             richieste={ricevute}

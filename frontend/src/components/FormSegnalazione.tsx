@@ -45,12 +45,12 @@ export const FormSegnalazione: React.FC<FormSegnalazioneProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="form-segnalazione">
-      <h4>Segnala {oggettoDescrizione}</h4>
+      <h4>🚩 Segnala {oggettoDescrizione}</h4>
       <p className="form-info-text">
         La segnalazione verrà esaminata con cura da un moderatore della comunità.
       </p>
 
-      {error && <div className="alert alert-danger">{error}</div>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
       <div className="form-group">
         <label htmlFor="motivo-segnalazione">Motivo della segnalazione</label>
@@ -69,7 +69,7 @@ export const FormSegnalazione: React.FC<FormSegnalazioneProps> = ({
         <button type="button" className="btn btn-outline" onClick={onCancel} disabled={loading}>
           Annulla
         </button>
-        <button type="submit" className="btn btn-danger" disabled={loading}>
+        <button type="submit" className="btn btn-danger" disabled={loading} aria-busy={loading}>
           {loading ? 'Invio in corso...' : 'Invia Segnalazione'}
         </button>
       </div>
