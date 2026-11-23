@@ -1,2 +1,2 @@
 @echo off
-"C:\Users\antofallea\.maven\apache-maven-3.9.9\bin\mvn.cmd" %*
+"C:\Users\Boss\AppData\Local\Programs\apache-maven-3.9.9\bin\mvn.cmd" %*

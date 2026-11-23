@@ -1,24 +1,24 @@
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\config\WebConfig.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\AuthController.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\ModerazioneController.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\OffertaController.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\ScambioController.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Categoria.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Offerta.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Recensione.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\RichiestaScambio.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Segnalazione.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\TransazioneOre.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Utente.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\OraPerOraApplication.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\CategoriaRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\OffertaRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\RecensioneRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\RichiestaScambioRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\SegnalazioneRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\TransazioneOreRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\UtenteRepository.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\service\AuthService.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\service\ModerazioneService.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\service\OffertaService.java
-C:\Users\antofallea\Desktop\UNI\III ANNO\1 Semestre\TWEB\Progetto\TWEB-project\backend\src\main\java\it\univr\oraperora\service\ScambioService.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\config\WebConfig.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\AuthController.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\ModerazioneController.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\OffertaController.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\controller\ScambioController.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Categoria.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Offerta.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Recensione.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\RichiestaScambio.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Segnalazione.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\TransazioneOre.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\entity\Utente.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\OraPerOraApplication.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\CategoriaRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\OffertaRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\RecensioneRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\RichiestaScambioRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\SegnalazioneRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\TransazioneOreRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\repository\UtenteRepository.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\service\AuthService.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\service\ModerazioneService.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\service\OffertaService.java
+C:\Users\Boss\Desktop\TWEB-project\backend\src\main\java\it\univr\oraperora\service\ScambioService.java

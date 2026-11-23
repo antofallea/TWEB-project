@@ -1,0 +1,21 @@
+# Build & Dependencies
+target/
+node_modules/
+dist/
+dist-ssr/
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# AI tooling configs
+.claude/
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

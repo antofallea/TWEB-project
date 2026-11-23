@@ -48,6 +48,9 @@ public class ScambioController {
     public ResponseEntity<Map<String, Object>> creaRichiesta(@RequestBody Map<String, Object> body,
                                                               HttpSession session) {
         Utente utente = authService.currentUser(session);
+        if (body.get("offertaId") == null || body.get("oreRichieste") == null) {
+            return ResponseEntity.badRequest().build();
+        }
         Long offertaId = Long.valueOf(body.get("offertaId").toString());
         Double ore = Double.valueOf(body.get("oreRichieste").toString());
         RichiestaScambio r = scambioService.creaRichiesta(utente, offertaId, ore);
@@ -105,6 +108,9 @@ public class ScambioController {
                                                                @RequestBody Map<String, Object> body,
                                                                HttpSession session) {
         Utente utente = authService.currentUser(session);
+        if (body.get("voto") == null) {
+            return ResponseEntity.badRequest().build();
+        }
         Integer voto = Integer.valueOf(body.get("voto").toString());
         String commento = (String) body.getOrDefault("commento", "");
         Recensione rec = scambioService.creaRecensione(id, utente, voto, commento);

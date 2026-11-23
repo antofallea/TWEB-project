@@ -55,6 +55,9 @@ public class ModerazioneController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         String motivo = (String) body.get("motivo");
+        if (motivo == null || motivo.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
         Long offertaId = body.get("offertaId") != null
                 ? Long.valueOf(body.get("offertaId").toString()) : null;
         Long utenteOggettoId = body.get("utenteOggettoId") != null
@@ -111,6 +114,9 @@ public class ModerazioneController {
     public ResponseEntity<Map<String, Object>> creaCategoria(@RequestBody Map<String, String> body,
                                                               HttpSession session) {
         requireModeratore(session);
+        if (body.get("nome") == null || body.get("nome").isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
         Categoria c = moderazioneService.creaCategoria(body.get("nome"), body.get("descrizione"));
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "id", c.getId(), "nome", c.getNome(),

@@ -56,9 +56,12 @@ public class OffertaController {
         if (utente.getRuolo() != Utente.Ruolo.MEMBRO) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+        if (body.get("categoriaId") == null || body.get("titolo") == null || body.get("oreStimate") == null) {
+            return ResponseEntity.badRequest().build();
+        }
         Long catId = Long.valueOf(body.get("categoriaId").toString());
         String titolo = (String) body.get("titolo");
-        String descrizione = (String) body.get("descrizione");
+        String descrizione = body.get("descrizione") != null ? (String) body.get("descrizione") : "";
         Double ore = Double.valueOf(body.get("oreStimate").toString());
         Offerta offerta = offertaService.pubblica(utente, catId, titolo, descrizione, ore);
         return ResponseEntity.status(HttpStatus.CREATED).body(toDto(offerta));
