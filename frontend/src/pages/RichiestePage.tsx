@@ -9,14 +9,7 @@ import { TabsNav } from '../components/TabsNav';
 
 /**
  * RichiestePage:
- * Gestisce il ciclo di vita degli scambi per il membro.
- *
- * Dimostra il requisito di "AGGIORNAMENTO DATI DI UN COMPONENTE CONTEMPORANEAMENTE VISIBILE":
- * Quando l'utente clicca "Conferma svolgimento" all'interno di TabInviate,
- * viene generata una PATCH al server che trasferisce le ore.
- * Alla risposta positiva, viene invocata refreshUser() di AuthContext:
- * il componente SaldoBadge (all'interno della NavBar sempre visibile sullo schermo)
- * si aggiorna immediatamente mostrando il nuovo saldo ore calcolato dal server!
+ * Gestisce il ciclo di vita degli scambi per il membro (richieste inviate e ricevute).
  */
 export const RichiestePage: React.FC = () => {
   const { refreshUser } = useAuth();

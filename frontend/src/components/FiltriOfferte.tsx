@@ -10,11 +10,6 @@ interface FiltriOfferteProps {
   onReset: () => void;
 }
 
-/**
- * Componente FiltriOfferte:
- * Componente fratello di ListaOfferte all'interno di OffertePage.
- * Comunica con il fratello risalendo lo stato al genitore comune (OffertePage).
- */
 export const FiltriOfferte: React.FC<FiltriOfferteProps> = ({
   categorie,
   selectedCategoriaId,

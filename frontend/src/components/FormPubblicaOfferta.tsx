@@ -8,11 +8,6 @@ interface FormPubblicaOffertaProps {
   onSuccess: () => void;
 }
 
-/**
- * FormPubblicaOfferta:
- * Secondo form che genera una richiesta POST (creazione nuova offerta).
- * Consente a un membro di mettere a disposizione una competenza nella banca del tempo.
- */
 export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
   categorie,
   onSuccess,

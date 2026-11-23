@@ -39,20 +39,13 @@ export const TabInviate: React.FC<TabInviateProps> = ({
     }
   };
 
-  /**
-   * Conferma svolgimento:
-   * 1. Invia PATCH /api/scambi/richieste/{id}/conferma
-   * 2. Il server trasferisce atomicamente le ore
-   * 3. Innesca onExchangeConfirmed che rinfresca lo stato globale dell'utente (AuthContext)
-   * 4. Aggiorna in tempo reale il SaldoBadge nella NavBar visibile contemporaneamente a schermo!
-   */
   const handleConferma = async (id: number) => {
     setActionLoadingId(id);
     setError(null);
     try {
       await scambiApi.confermaRichiesta(id);
       onRefresh();
-      onExchangeConfirmed(); // Aggiorna il SaldoBadge nella NavBar contemporaneamente
+      onExchangeConfirmed();
     } catch (err: any) {
       setError(err?.message || "Impossibile confermare lo svolgimento.");
     } finally {

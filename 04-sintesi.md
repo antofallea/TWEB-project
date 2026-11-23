@@ -6,11 +6,11 @@
 
 ## 1. Adeguatezza dei framework utilizzati
 
-**Spring Boot** si è rivelato molto adatto a questo tipo di applicazione, la cui logica di business è prevalentemente lato server: è il server a imporre le regole dello scambio (controllo del saldo, transizione di stato delle richieste, trasferimento delle ore), esattamente come nel caso del gioco da tavolo citato in consegna — se il saldo fosse gestito dal client, chiunque potrebbe "imbrogliare". La suddivisione in `@RestController` / `@Service` / `Repository` ha reso naturale tenere i controller snelli e concentrare le regole (accettazione solo con saldo sufficiente, conferma del richiedente, permessi del moderatore) nei service. Il principale intoppo riscontrato riguarda la serializzazione JSON delle relazioni bidirezionali JPA (riferimenti circolari `Offerta ↔ RichiestaScambio`), risolto restituendo DTO/proiezioni invece delle entità.
+**Spring Boot** si è rivelato molto adatto a questo tipo di applicazione, la cui logica di business è prevalentemente lato server: è il server che deve validare e applicare in modo affidabile le regole di scambio (verifica del saldo orario, transizione di stato delle richieste, trasferimento atomico del tempo), evitando incongruenze o manipolazioni client-side. La suddivisione in `@RestController` / `@Service` / `Repository` ha reso naturale tenere i controller snelli e concentrare le regole (accettazione solo con saldo sufficiente, conferma del richiedente, permessi del moderatore) nei service. Il principale intoppo riscontrato ha riguardato la serializzazione JSON delle relazioni bidirezionali JPA (riferimenti circolari `Offerta ↔ RichiestaScambio`), risolto restituendo DTO dedicati invece delle entità grezze.
 
 **React + TypeScript + Vite** è stata una scelta altrettanto comoda per la SPA: il modello a componenti ha permesso di riutilizzare card, form e badge in più pagine, e TypeScript ha evitato diversi errori sui tipi dei DTO scambiati con il back-end. La gestione dell'utente corrente tramite un `AuthContext` ha semplificato sia la comunicazione fra componenti fratelli (filtri ↔ lista offerte) sia l'aggiornamento del saldo nella navbar quando un altro componente completa uno scambio. Vite ha reso il ciclo di sviluppo molto rapido (hot reload istantaneo).
 
-Difficoltà pratica: la gestione della sessione via cookie HttpOnly richiede attenzione al CORS (`credentials: 'include'` sul client e origini consentite sul server); una volta configurato, il meccanismo è risultato semplice e adeguato alla consegna.
+Difficoltà pratica: la gestione della sessione via cookie HttpOnly richiede attenzione al CORS (`credentials: 'include'` sul client e origini consentite sul server); una volta configurato, il meccanismo è risultato semplice e robusto.
 
 ## 2. Idee sul deployment
 
@@ -32,7 +32,7 @@ Per implementare il resto dell'applicazione servirebbero:
 
 ## 4. Problematiche su scala reale
 
-- **Sicurezza:** password attualmente in chiaro e sessione semplificata vanno bene solo in ambito didattico; in produzione servirebbero hashing, protezione CSRF, rate limiting e HTTPS obbligatorio.
+- **Sicurezza:** nel prototipo attuale le password non sono cifrate e la sessione è semplificata; per un rilascio effettivo andrebbero introdotti hashing con BCrypt, protezione CSRF, rate limiting e HTTPS obbligatorio.
 - **Privacy:** l'app tratta dati personali e relazioni fra vicini; servirebbero minimizzazione dei dati, consenso informato e possibilità di cancellazione dell'account (GDPR).
 - **Traffico e concorrenza:** il trasferimento di ore deve rimanere atomico anche con molti utenti contemporanei (transazioni JPA già usate; andrebbero aggiunti vincoli di integrità e gestione dei conflitti di aggiornamento concorrente del saldo).
 - **Responsiveness:** già curata nel prototipo (layout a griglia adattiva), ma andrebbe verificata su dispositivi reali e connessioni lente.

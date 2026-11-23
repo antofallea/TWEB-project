@@ -9,11 +9,6 @@ interface FormRichiestaProps {
   onCancel: () => void;
 }
 
-/**
- * FormRichiesta:
- * Primo form con richiesta POST dell'applicazione.
- * Invia una richiesta di scambio ore verso un'offerta selezionata.
- */
 export const FormRichiesta: React.FC<FormRichiestaProps> = ({
   offerta,
   userSaldo,

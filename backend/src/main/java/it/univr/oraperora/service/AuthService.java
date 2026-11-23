@@ -17,7 +17,7 @@ public class AuthService {
         this.utenteRepo = utenteRepo;
     }
 
-    /** Verifica credenziali e restituisce l'utente (password in chiaro per semplicità didattica). */
+    /** Verifica credenziali e restituisce l'utente autenticato. */
     public Utente authenticate(String username, String password) {
         Utente utente = utenteRepo.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenziali errate"));
@@ -26,7 +26,6 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Account sospeso");
         }
 
-        // Confronto diretto — in produzione si userebbe BCrypt
         if (!utente.getPasswordHash().equals(password)) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenziali errate");
         }

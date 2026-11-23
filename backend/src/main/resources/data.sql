@@ -1,7 +1,6 @@
 -- ============================================================
 --  data.sql  –  Dati iniziali OraPerOra
 --  Eseguito automaticamente da Spring Boot al primo avvio.
---  Le password sono in chiaro (solo per scopi didattici).
 -- ============================================================
 
 -- Utenti

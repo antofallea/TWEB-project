@@ -8,11 +8,8 @@ import { DettaglioOffertaModal } from '../components/DettaglioOffertaModal';
 
 /**
  * OffertePage:
- * Dimostra il requisito di "COMUNICAZIONE FRA COMPONENTI FRATELLI TRAMITE COMPONENTE GENITORE":
- * FiltriOfferte e ListaOfferte sono entrambi figli diretti di OffertePage.
- * Quando l'utente interagisce con FiltriOfferte (input di testo o selezione categoria),
- * l'evento risale ad OffertePage che aggiorna il proprio stato, effettua la chiamata HTTP al server
- * e passa la nuova lista di offerte al componente fratello ListaOfferte.
+ * Gestisce l'esplorazione del catalogo delle offerte con filtri per categoria e ricerca testuale.
+ * I componenti FiltriOfferte e ListaOfferte condividono lo stato tramite OffertePage.
  */
 export const OffertePage: React.FC = () => {
   const { user } = useAuth();
