@@ -13,39 +13,18 @@
 .richiesta-card {
   --stripe: var(--gray-300);
   position: relative;
-  padding: 1.35rem 1.5rem 1.35rem 1.65rem;
-  background: var(--grad-surface);
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), var(--shadow-inset-top);
-  // `backwards` so the finished animation doesn't pin transform and block the hover lift
-  animation: slide-up 0.45s var(--ease-out) backwards;
-  @include card-lift(-3px, var(--shadow-md));
-
-  // Status stripe
-  &::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    bottom: 14px;
-    left: 0;
-    width: 4px;
-    border-radius: 0 4px 4px 0;
-    background: var(--stripe);
-    transition: top var(--dur-slow) var(--ease-out), bottom var(--dur-slow) var(--ease-out);
-  }
-
-  &:hover::after { top: 0; bottom: 0; }
+  border-left: 4px solid var(--stripe);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 
   &[data-stato='IN_ATTESA']  { --stripe: var(--accent); }
   &[data-stato='ACCETTATA']  { --stripe: #3b82f6; }
   &[data-stato='COMPLETATA'] { --stripe: var(--success); }
 
-  @for $i from 1 through 8 {
-    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 50}ms; }
-  }
-
-  @include down(sm) { padding: 1.1rem 1rem 1.1rem 1.25rem; }
+  @include down(sm) { padding: 1rem; }
 }
 
 .richiesta-header {

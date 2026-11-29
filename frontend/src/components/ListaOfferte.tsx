@@ -1,8 +1,6 @@
 import React from 'react';
 import type { Offerta } from '../types';
 import { CardOfferta } from './CardOfferta';
-import { SkeletonCard } from './SkeletonCard';
-import { Reveal } from './Reveal';
 import { EmptyState } from './EmptyState';
 
 interface ListaOfferteProps {
@@ -22,8 +20,8 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="offerte-grid" aria-busy="true" aria-label="Caricamento offerte">
-        {Array.from({ length: 6 }, (_, i) => <SkeletonCard key={i} />)}
+      <div className="loading-state">
+        <p>Caricamento offerte in corso...</p>
       </div>
     );
   }
@@ -31,14 +29,12 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
   if (offerte.length === 0) {
     return (
       <EmptyState
-        variant="plain"
-        icon="🔍"
         title="Nessuna offerta trovata"
         text="Prova a modificare i filtri o la parola chiave di ricerca."
       >
         {onResetFiltri && (
           <button type="button" className="btn btn-outline" onClick={onResetFiltri}>
-            ↻ Mostra tutte le offerte
+            Mostra tutte le offerte
           </button>
         )}
       </EmptyState>
@@ -55,14 +51,13 @@ export const ListaOfferte: React.FC<ListaOfferteProps> = ({
       </div>
 
       <div className="offerte-grid">
-        {offerte.map((offerta, index) => (
-          <Reveal key={offerta.id} delay={Math.min(index * 60, 400)}>
-            <CardOfferta
-              offerta={offerta}
-              isOwner={offerta.offerenteId === currentUserId}
-              onSelect={onSelectOfferta}
-            />
-          </Reveal>
+        {offerte.map((offerta) => (
+          <CardOfferta
+            key={offerta.id}
+            offerta={offerta}
+            isOwner={offerta.offerenteId === currentUserId}
+            onSelect={onSelectOfferta}
+          />
         ))}
       </div>
     </section>

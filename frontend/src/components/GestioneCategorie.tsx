@@ -56,7 +56,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
   return (
     <div className="gestione-categorie">
       <GlowCard className="categorie-form-card">
-        <h3><span aria-hidden="true">➕</span> Nuova Categoria di Servizio</h3>
+        <h3>Nuova Categoria di Servizio</h3>
         {success && <div className="alert alert-success" role="status">{success}</div>}
         {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
@@ -93,7 +93,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
       </GlowCard>
 
       <GlowCard className="categorie-list-card">
-        <h3><span aria-hidden="true">🏷️</span> Elenco Categorie Attive ({categorie.length})</h3>
+        <h3>Elenco Categorie Attive ({categorie.length})</h3>
         <div className="table-responsive-wrapper">
           <table className="table table--stack">
             <thead>
@@ -116,7 +116,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
                       className="btn btn-outline btn-sm text-danger"
                       onClick={() => handleEliminaCategoria(c.id)}
                     >
-                      🗑 Elimina
+                      Elimina
                     </button>
                   </td>
                 </tr>

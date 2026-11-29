@@ -30,7 +30,7 @@ export const FormRichiesta: React.FC<FormRichiestaProps> = ({
 
     if (oreRichieste > userSaldo) {
       setError(
-        `Saldo insufficiente: hai a disposizione ${userSaldo.toFixed(1)}h, ma ne hai richieste ${oreRichieste.toFixed(1)}h.`
+        `Saldo insufficiente: hai a disposizione ${userSaldo.toFixed(1)} ore, ma ne hai richieste ${oreRichieste.toFixed(1)}.`
       );
       return;
     }
@@ -54,7 +54,7 @@ export const FormRichiesta: React.FC<FormRichiestaProps> = ({
       <h4>Richiedi questo servizio</h4>
       <p className="form-info-text">
         Accorderai con <strong>{offerta.offerenteNome}</strong> lo svolgimento. Le ore verranno
-        scalate dal tuo saldo solo quando confermerai il completamento effettivo del servizio.
+        scalate dal tuo saldo solo quando confermerai il completamento del servizio.
       </p>
 
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
@@ -77,27 +77,18 @@ export const FormRichiesta: React.FC<FormRichiestaProps> = ({
         </small>
       </div>
 
-      <div className="saldo-preview" aria-live="polite">
-        <div>
-          <span>Saldo attuale</span>
-          <strong>{userSaldo.toFixed(1)}h</strong>
-        </div>
-        <div>
-          <span>Richieste</span>
-          <strong>−{oreRichieste.toFixed(1)}h</strong>
-        </div>
-        <div className={userSaldo - oreRichieste < 0 ? 'is-negative' : 'is-after'}>
-          <span>Dopo lo scambio</span>
-          <strong>{(userSaldo - oreRichieste).toFixed(1)}h</strong>
-        </div>
+      <div className="saldo-summary-box">
+        <p>Saldo attuale: {userSaldo.toFixed(1)} ore</p>
+        <p>Ore richieste: {oreRichieste.toFixed(1)} ore</p>
+        <p>Saldo residuo stimato: {(userSaldo - oreRichieste).toFixed(1)} ore</p>
       </div>
 
       <div className="modal-actions">
         <button type="button" className="btn btn-outline" onClick={onCancel} disabled={loading}>
           Annulla
         </button>
-        <button type="submit" className="btn btn-primary" disabled={loading} aria-busy={loading}>
-          {loading ? 'Invio in corso...' : `Invia Richiesta (${oreRichieste}h)`}
+        <button type="submit" className="btn btn-primary" disabled={loading}>
+          {loading ? 'Invio in corso...' : `Invia Richiesta (${oreRichieste} ore)`}
         </button>
       </div>
     </form>

@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import type { RichiestaScambio } from '../types';
 import * as scambiApi from '../api/scambi';
-import { GlowCard } from './GlowCard';
 import { Avatar } from './Avatar';
 import { EmptyState } from './EmptyState';
-import { ScambioTimeline } from './ScambioTimeline';
 import { formatDate } from '../utils/ui';
 
 interface TabRicevuteProps {
@@ -31,20 +29,14 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
   };
 
   if (loading) {
-    return (
-      <div className="spinner-center" role="status">
-        <div className="spinner" />
-        Caricamento richieste...
-      </div>
-    );
+    return <div className="loading-state">Caricamento richieste in corso...</div>;
   }
 
   if (richieste.length === 0) {
     return (
       <EmptyState
-        icon="📥"
-        title="Nessuna richiesta in ingresso"
-        text="Non hai ancora ricevuto richieste per i tuoi servizi. Rendi le tue offerte più accattivanti!"
+        title="Nessuna richiesta ricevuta"
+        text="Non hai ancora ricevuto richieste per i tuoi servizi."
       />
     );
   }
@@ -57,24 +49,22 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
         {richieste.map((r) => {
           const busy = actionLoadingId === r.id;
           return (
-            <GlowCard key={r.id} className="richiesta-card" data-stato={r.stato}>
+            <div key={r.id} className="card richiesta-card">
               <div className="richiesta-header">
                 <div>
                   <h4 className="richiesta-titolo">{r.offertaTitolo}</h4>
                   <p className="richiesta-mittente">
                     <Avatar name={r.richiedenteNome} />
-                    Richiesto da <strong>{r.richiedenteNome}</strong> per
-                    <span className="ore-highlight">⏱ {r.oreRichieste} ore</span>
+                    <span> Richiesto da <strong>{r.richiedenteNome}</strong> per <strong>{r.oreRichieste} ore</strong></span>
                   </p>
                 </div>
-                <span className={`stato-badge stato-${r.stato.toLowerCase()}`}>
+                <span className={`badge badge-${r.stato.toLowerCase()}`}>
                   {r.stato.replace('_', ' ')}
                 </span>
               </div>
 
               <div className="richiesta-body">
-                <span className="data-text">📅 Ricevuta il {formatDate(r.createdAt)}</span>
-                <ScambioTimeline stato={r.stato} firstLabel="Richiesta Ricevuta" />
+                <p className="data-text">Ricevuta il {formatDate(r.createdAt)}</p>
               </div>
 
               <div className="richiesta-footer">
@@ -84,10 +74,9 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
                       type="button"
                       className="btn btn-success btn-sm"
                       disabled={busy}
-                      aria-busy={busy}
                       onClick={() => runAction(r.id, scambiApi.accettaRichiesta, 'Impossibile accettare la richiesta.')}
                     >
-                      ✓ Accetta
+                      Accetta
                     </button>
                     <button
                       type="button"
@@ -95,28 +84,25 @@ export const TabRicevute: React.FC<TabRicevuteProps> = ({ richieste, loading, on
                       disabled={busy}
                       onClick={() => runAction(r.id, scambiApi.rifiutaRichiesta, 'Impossibile rifiutare la richiesta.')}
                     >
-                      ✗ Rifiuta
+                      Rifiuta
                     </button>
                   </div>
                 )}
 
                 {r.stato === 'ACCETTATA' && (
-                  <div className="help-text">
-                    <span aria-hidden="true">⏳</span>
-                    <span>
-                      Servizio concordato. In attesa che <strong>{r.richiedenteNome}</strong> confermi
-                      lo svolgimento per accreditarti le ore.
-                    </span>
-                  </div>
+                  <p className="help-text">
+                    Richiesta accettata. In attesa che <strong>{r.richiedenteNome}</strong> confermi
+                    lo svolgimento del servizio per accreditare le ore.
+                  </p>
                 )}
 
                 {r.stato === 'COMPLETATA' && (
-                  <div className="success-text">
-                    🎉 Servizio completato. Ricevute {r.oreRichieste} ore sul tuo saldo!
-                  </div>
+                  <p className="success-text">
+                    Servizio completato con successo (+{r.oreRichieste} ore accreditate sul tuo saldo).
+                  </p>
                 )}
               </div>
-            </GlowCard>
+            </div>
           );
         })}
       </div>

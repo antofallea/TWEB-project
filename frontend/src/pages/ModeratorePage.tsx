@@ -66,8 +66,6 @@ export const ModeratorePage: React.FC = () => {
   return (
     <div className="page-container moderatore-page">
       <PageHero
-        icon="🛡️"
-        variant="purple"
         eyebrow={`Moderatore · ${user.nomeCompleto}`}
         title="Pannello di Moderazione"
         lead="Gestione della sicurezza della comunità, delle segnalazioni e delle categorie di servizio."
@@ -75,12 +73,11 @@ export const ModeratorePage: React.FC = () => {
 
       <TabsNav
         label="Sezioni di moderazione"
-        variant="purple"
         active={activeTab}
         onChange={setActiveTab}
         tabs={[
-          { id: 'segnalazioni', label: 'Segnalazioni', icon: '🚩', count: segnalazioni.length },
-          { id: 'categorie', label: 'Categorie', icon: '🏷️', count: categorie.length },
+          { id: 'segnalazioni', label: 'Segnalazioni', count: segnalazioni.length },
+          { id: 'categorie', label: 'Categorie', count: categorie.length },
         ]}
       />
 
@@ -94,7 +91,7 @@ export const ModeratorePage: React.FC = () => {
                   <button
                     key={f.label}
                     type="button"
-                    className="chip chip--purple"
+                    className="chip"
                     aria-pressed={statoFiltro === f.value}
                     onClick={() => setStatoFiltro(f.value)}
                   >
@@ -111,8 +108,7 @@ export const ModeratorePage: React.FC = () => {
               </div>
             ) : segnalazioni.length === 0 ? (
               <EmptyState
-                icon="✅"
-                title="Tutto tranquillo"
+                title="Tutto in ordine"
                 text="Nessuna segnalazione trovata con lo stato selezionato."
               />
             ) : (

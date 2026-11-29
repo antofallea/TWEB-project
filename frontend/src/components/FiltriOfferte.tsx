@@ -21,29 +21,27 @@ export const FiltriOfferte: React.FC<FiltriOfferteProps> = ({
   const hasFilters = Boolean(searchTerm) || selectedCategoriaId !== undefined;
 
   return (
-    <div className="filtri-container" role="search">
-      <div className="filtri-grid">
+    <div className="filtri-box" role="search">
+      <div className="filtri-row">
         <div className="form-group filtro-search">
           <label htmlFor="search-input">Cerca per parola chiave</label>
-          <div className="input-affix has-action search-input-wrapper">
-            <span className="input-icon" aria-hidden="true">🔎</span>
+          <div className="search-input-wrapper">
             <input
               id="search-input"
-              type="search"
+              type="text"
               className="form-control"
-              placeholder="Es. matematica, riparazioni, inglese..."
+              placeholder="Es. matematica, computer, riparazioni..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
             />
             {searchTerm && (
               <button
                 type="button"
-                className="clear-search-btn"
+                className="btn-clear"
                 onClick={() => onSearchChange('')}
-                aria-label="Cancella ricerca"
                 title="Cancella ricerca"
               >
-                ✕
+                Cancella
               </button>
             )}
           </div>
@@ -51,30 +49,32 @@ export const FiltriOfferte: React.FC<FiltriOfferteProps> = ({
 
         <div className="form-group filtro-categoria">
           <label htmlFor="categoria-select">Filtra per categoria</label>
-          <div className="input-affix">
-            <span className="input-icon" aria-hidden="true">🏷️</span>
-            <select
-              id="categoria-select"
-              className="form-control"
-              value={selectedCategoriaId || 0}
-              onChange={(e) => {
-                const val = Number(e.target.value);
-                onCategoriaChange(val === 0 ? undefined : val);
-              }}
-            >
-              <option value={0}>Tutte le categorie</option>
-              {categorie.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nome}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            id="categoria-select"
+            className="form-control"
+            value={selectedCategoriaId || 0}
+            onChange={(e) => {
+              const val = Number(e.target.value);
+              onCategoriaChange(val === 0 ? undefined : val);
+            }}
+          >
+            <option value={0}>Tutte le categorie</option>
+            {categorie.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.nome}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="filtro-actions">
-          <button type="button" className="btn btn-outline" onClick={onReset} disabled={!hasFilters}>
-            <span className="reset-icon" aria-hidden="true">↻</span> Reimposta filtri
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={onReset}
+            disabled={!hasFilters}
+          >
+            Reimposta filtri
           </button>
         </div>
       </div>

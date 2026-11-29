@@ -238,36 +238,20 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.35rem;
-  background: var(--grad-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), var(--shadow-inset-top);
-  overflow: hidden;
-  @include card-lift(-5px, var(--shadow-lg));
-
-  // Accent bar, revealed on hover (::before is used by the pointer glow)
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--green-400), var(--accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-slow) var(--ease-out);
-    z-index: 2;
-  }
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
-    border-color: var(--green-200);
-    &::after { transform: scaleX(1); }
-    .offerta-card-title { color: var(--primary); }
+    border-color: #94a3b8;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
   }
 
   &.skeleton-card {
     pointer-events: none;
-    &::after { display: none; }
   }
 }
 

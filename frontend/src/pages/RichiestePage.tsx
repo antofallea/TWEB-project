@@ -49,7 +49,6 @@ export const RichiestePage: React.FC = () => {
   return (
     <div className="page-container richieste-page">
       <PageHero
-        icon="🔄"
         eyebrow="Scambi di tempo"
         title="I Miei Scambi"
         lead="Segui le richieste ricevute sui tuoi servizi e quelle che hai inviato ad altri membri."
@@ -60,8 +59,8 @@ export const RichiestePage: React.FC = () => {
         active={activeTab}
         onChange={setActiveTab}
         tabs={[
-          { id: 'ricevute', label: 'Richieste Ricevute', icon: '📥', count: ricevute.length },
-          { id: 'inviate', label: 'Richieste Inviate', icon: '📤', count: inviate.length },
+          { id: 'ricevute', label: 'Richieste Ricevute', count: ricevute.length },
+          { id: 'inviate', label: 'Richieste Inviate', count: inviate.length },
         ]}
       />
 

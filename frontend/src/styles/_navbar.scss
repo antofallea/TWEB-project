@@ -5,17 +5,16 @@
 @use 'mixins' as *;
 
 .navbar {
-  @include glassmorphism(14px, 0.82, transparent);
-  border-bottom: 1px solid rgb(226 232 240 / 0.8);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  transition: background var(--dur-slow) ease, box-shadow var(--dur-slow) ease, border-color var(--dur-slow) ease;
 }
 
 .navbar-scrolled {
-  background: rgb(255 255 255 / 0.94);
-  box-shadow: 0 10px 30px -14px rgb(15 41 28 / 0.22);
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .navbar-container {
@@ -57,10 +56,10 @@
 }
 
 .brand-title {
-  @include gradient-text;
+  color: #166534;
   font-size: 1.2rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 
   @include down(xs) { font-size: 1.05rem; }
 }
@@ -137,50 +136,36 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--grad-accent);
-  color: var(--accent-ink);
-  border: 1px solid #fcd34d;
-  padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+  padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
-  font-weight: 700;
-  box-shadow: 0 4px 12px -4px var(--accent-glow), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) ease;
+  font-weight: 600;
   cursor: default;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px -6px rgb(245 158 11 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  }
-
-  &.saldo-bump .saldo-val { animation: pop 0.6s var(--ease-spring); }
-
   @include down(sm) {
-    padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+    padding: 0.25rem 0.5rem;
     font-size: var(--text-xs);
     .saldo-label { display: none; }
   }
 }
 
 .saldo-icon {
-  @include flex-center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.7);
-  font-size: 0.8rem;
+  display: none;
 }
 
 .saldo-label {
-  @include eyebrow(var(--accent-ink));
-  font-size: 0.62rem;
-  opacity: 0.85;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #713f12;
 }
 
 .saldo-val {
   display: inline-block;
-  color: #92400e;
-  font-weight: 800;
+  color: #854d0e;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 

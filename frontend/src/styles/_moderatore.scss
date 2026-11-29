@@ -26,34 +26,19 @@
 
 .segnalazione-card {
   position: relative;
-  padding: 1.35rem 1.5rem 1.35rem 1.65rem;
-  background: var(--grad-surface);
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), var(--shadow-inset-top);
-  animation: slide-up 0.45s var(--ease-out) backwards;
-  @include card-lift(-3px, var(--shadow-md));
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 4px;
-    background: var(--grad-purple);
-  }
+  border-left: 4px solid #6d28d9;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 
   &.segnalazione-archiviata {
     background: var(--gray-50);
-    &::after { background: var(--gray-300); }
+    border-left-color: var(--gray-400);
   }
 
-  @for $i from 1 through 8 {
-    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 50}ms; }
-  }
-
-  @include down(sm) { padding: 1.1rem 1rem 1.1rem 1.25rem; }
+  @include down(sm) { padding: 1rem; }
 }
 
 .segnalazione-header {

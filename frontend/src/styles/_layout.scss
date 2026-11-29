@@ -29,90 +29,56 @@
 .loading-screen {
   position: fixed;
   inset: 0;
-  background: var(--grad-primary-deep);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
   z-index: var(--z-loader);
-  animation: fade-in 0.3s ease;
-  overflow: hidden;
-
-  &::before { @include blob(520px, rgb(74 222 128 / 0.18)); top: -160px; right: -140px; }
-  &::after  { @include blob(420px, rgb(245 158 11 / 0.12)); bottom: -140px; left: -120px; }
 }
 
 .loading-logo-wrapper {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  animation: bounce-in 0.6s var(--ease-out) both;
+  gap: 0.5rem;
 }
 
 .loading-logo-icon {
-  @include flex-center;
-  width: 84px;
-  height: 84px;
-  margin-bottom: 0.5rem;
-  border-radius: 26px;
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.2);
-  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.4);
-  font-size: 2.6rem;
-  animation: hourglass-flip 2.4s var(--ease-out) infinite;
+  display: none;
 }
 
 .loading-logo-text {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #166534;
 }
 
 .loading-logo-sub {
-  @include eyebrow(rgb(255 255 255 / 0.65));
-  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .loading-bar-wrap {
-  position: relative;
-  z-index: 1;
-  width: 220px;
+  width: 180px;
   height: 4px;
-  background: rgb(255 255 255 / 0.12);
+  background: #e2e8f0;
   border-radius: var(--radius-full);
   overflow: hidden;
 }
 
 .loading-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--green-400), var(--green-200), var(--green-400));
-  background-size: 200% 100%;
+  background: #16a34a;
   border-radius: var(--radius-full);
-  transform-origin: left;
-  animation: loader-bar 1.6s var(--ease-soft) forwards, shimmer 2s linear 0.5s infinite;
+  animation: progress-indeterminate 1.5s ease-in-out infinite;
 }
 
 .loading-dots {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 6px;
-
-  span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.55);
-    animation: pulse-dot 1.2s ease-in-out infinite;
-
-    &:nth-child(2) { animation-delay: 0.2s; }
-    &:nth-child(3) { animation-delay: 0.4s; }
-  }
+  display: none;
 }
 
 // ── Shell ──────────────────────────────────────────────────────────────────
@@ -142,21 +108,15 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  margin-bottom: 2.25rem;
-  animation: slide-up 0.5s var(--ease-out) both;
+  margin-bottom: 2rem;
 
   @include down(sm) {
-    gap: 0.9rem;
     margin-bottom: 1.5rem;
   }
 }
 
 .page-hero-icon {
-  @include icon-tile(60px, var(--grad-primary), #fff);
-  border-radius: 18px;
-  box-shadow: 0 12px 24px -10px rgb(26 107 60 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
-
-  @include down(sm) { @include icon-tile(46px, var(--grad-primary), #fff); }
+  display: none;
 }
 
 .page-hero-text { flex: 1; min-width: 0; }
@@ -164,7 +124,7 @@
 .page-hero-eyebrow {
   @include eyebrow(var(--primary));
   display: block;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .page-hero-aside {
@@ -173,28 +133,23 @@
 }
 
 .page-title {
-  font-size: clamp(1.55rem, 3vw, 2.3rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
 }
 
 .page-lead {
   font-size: var(--text-base);
   color: var(--text-muted);
-  max-width: 60ch;
-  line-height: 1.65;
+  max-width: 65ch;
+  line-height: 1.5;
 
   @include down(sm) { font-size: var(--text-sm); }
 }
 
-// Purple variant, used for moderator surfaces
 .page-hero--purple {
-  .page-hero-icon {
-    background: var(--grad-purple);
-    box-shadow: 0 12px 24px -10px rgb(124 58 237 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
-  }
   .page-hero-eyebrow { color: var(--purple); }
 }
 

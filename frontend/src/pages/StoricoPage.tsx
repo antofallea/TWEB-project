@@ -4,7 +4,6 @@ import * as scambiApi from '../api/scambi';
 import { GlowCard } from '../components/GlowCard';
 import { PageHero } from '../components/PageHero';
 import { EmptyState } from '../components/EmptyState';
-import { CountUp } from '../components/CountUp';
 import { formatDateTime } from '../utils/ui';
 
 type Filtro = 'TUTTE' | 'CREDITO' | 'DEBITO';
@@ -46,39 +45,35 @@ export const StoricoPage: React.FC = () => {
   return (
     <div className="page-container">
       <PageHero
-        icon="📒"
         eyebrow="Trasparenza"
         title="Registro Transazioni"
-        lead="Registro trasparente di tutti i movimenti di ore sul tuo account."
+        lead="Registro di tutti i movimenti di ore sul tuo account."
       />
 
       {hasData && (
         <>
-          <div className="storico-summary animate-slide-up delay-100">
+          <div className="storico-summary">
             <GlowCard className="stat-card stat-card--success">
-              <span className="stat-icon" aria-hidden="true">📈</span>
               <div>
                 <p className="stat-label">Ore Guadagnate</p>
-                <p className="stat-value text-success">+<CountUp value={totaleCrediti} />h</p>
+                <p className="stat-value text-success">+{totaleCrediti.toFixed(1)}h</p>
               </div>
             </GlowCard>
             <GlowCard className="stat-card stat-card--danger">
-              <span className="stat-icon" aria-hidden="true">📉</span>
               <div>
                 <p className="stat-label">Ore Spese</p>
-                <p className="stat-value text-danger">-<CountUp value={totaleDebiti} />h</p>
+                <p className="stat-value text-danger">-{totaleDebiti.toFixed(1)}h</p>
               </div>
             </GlowCard>
             <GlowCard className="stat-card stat-card--neutral">
-              <span className="stat-icon" aria-hidden="true">🔄</span>
               <div>
                 <p className="stat-label">Movimenti Totali</p>
-                <p className="stat-value"><CountUp value={storico.length} decimals={0} /></p>
+                <p className="stat-value">{storico.length}</p>
               </div>
             </GlowCard>
           </div>
 
-          <div className="balance-bar animate-slide-up delay-200">
+          <div className="balance-bar">
             <div className="balance-bar-head">
               <span>Accrediti <strong>{Math.round(quotaCrediti)}%</strong></span>
               <span>Addebiti <strong>{Math.round(100 - quotaCrediti)}%</strong></span>
@@ -93,7 +88,7 @@ export const StoricoPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="storico-toolbar animate-slide-up delay-200">
+          <div className="storico-toolbar">
             <span className="toolbar-label">Filtra</span>
             <div className="chip-group" role="group" aria-label="Filtra per tipo di movimento">
               {filtri.map((f) => (
@@ -118,9 +113,9 @@ export const StoricoPage: React.FC = () => {
           Caricamento movimenti...
         </div>
       ) : storico.length === 0 ? (
-        <EmptyState icon="📋" title="Nessun movimento" text="Non ci sono ancora movimenti registrati." />
+        <EmptyState title="Nessun movimento" text="Non ci sono ancora movimenti registrati." />
       ) : (
-        <div className="table-storico animate-slide-up delay-300">
+        <div className="table-storico">
           <div className="table-responsive-wrapper">
             <table className="table table--stack">
               <thead>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
-import { GlowCard } from './GlowCard';
 
 interface FormPubblicaOffertaProps {
   categorie: Categoria[];
@@ -40,10 +39,9 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
       await offerteApi.creaOfferta({
         titolo: titolo.trim(),
         descrizione: descrizione.trim(),
-        categoriaId: Number(categoriaId),
+        categoriaId,
         oreStimate,
       });
-
       setSuccess(true);
       setTitolo('');
       setDescrizione('');
@@ -57,15 +55,17 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
   };
 
   return (
-    <GlowCard className="pubblica-offerta-card">
-      <h3><span aria-hidden="true">📢</span> Offri una competenza alla comunità</h3>
-      <p className="pubblica-subtitle">
-        Condividi il tuo tempo e le tue capacità: per ogni ora offerta riceverai un'ora da spendere!
-      </p>
+    <div className="card pubblica-offerta-card">
+      <div className="card-header">
+        <h3>Pubblica una nuova offerta</h3>
+        <p className="card-subtitle">
+          Condividi le tue abilità con la comunità e guadagna ore sul tuo saldo.
+        </p>
+      </div>
 
       {success && (
         <div className="alert alert-success" role="status">
-          Offerta pubblicata con successo! Ora è visibile a tutti gli iscritti.
+          Offerta pubblicata con successo! Ora è visibile sulla bacheca.
         </div>
       )}
 
@@ -78,13 +78,12 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
             id="titolo-offerta"
             type="text"
             className="form-control"
-            placeholder="Es. Lezioni di chitarra per principianti, Aiuto con la dichiarazione..."
+            placeholder="Es. Ripetizioni di fisica, Aiuto trasloco, Configurazione stampante..."
             value={titolo}
             onChange={(e) => setTitolo(e.target.value)}
             maxLength={120}
             required
           />
-          <span className="char-counter">{titolo.length}/120</span>
         </div>
 
         <div className="form-row-2">
@@ -122,21 +121,21 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
         </div>
 
         <div className="form-group">
-          <label htmlFor="descrizione-offerta">Descrizione dettagliata</label>
+          <label htmlFor="descrizione-offerta">Descrizione</label>
           <textarea
             id="descrizione-offerta"
             className="form-control"
             rows={4}
-            placeholder="Spiega come si svolge l'attività, cosa è richiesto o la tua disponibilità..."
+            placeholder="Descrivi in cosa consiste l'aiuto che offri..."
             value={descrizione}
             onChange={(e) => setDescrizione(e.target.value)}
           />
         </div>
 
-        <button type="submit" className="btn btn-primary btn-lg" disabled={loading} aria-busy={loading}>
-          {loading ? 'Pubblicazione in corso...' : 'Pubblica la tua Offerta'}
+        <button type="submit" className="btn btn-primary" disabled={loading}>
+          {loading ? 'Pubblicazione in corso...' : 'Pubblica Offerta'}
         </button>
       </form>
-    </GlowCard>
+    </div>
   );
 };

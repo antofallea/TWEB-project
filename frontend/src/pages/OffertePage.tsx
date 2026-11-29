@@ -6,11 +6,6 @@ import { FiltriOfferte } from '../components/FiltriOfferte';
 import { ListaOfferte } from '../components/ListaOfferte';
 import { DettaglioOffertaModal } from '../components/DettaglioOffertaModal';
 
-/**
- * OffertePage:
- * Gestisce l'esplorazione del catalogo delle offerte con filtri per categoria e ricerca testuale.
- * I componenti FiltriOfferte e ListaOfferte condividono lo stato tramite OffertePage.
- */
 export const OffertePage: React.FC = () => {
   const { user } = useAuth();
 
@@ -57,53 +52,10 @@ export const OffertePage: React.FC = () => {
 
   return (
     <div className="page-container">
-      {/* Dashboard hero with community stats and a decorative "1h = 1h" illustration */}
-      <section className="dashboard-hero animate-slide-up" aria-labelledby="hero-title">
-        <div className="hero-content">
-          <span className="hero-badge-pill">✨ Banca del tempo digitale di comunità</span>
-          <h1 id="hero-title" className="hero-headline">
-            {user ? `Ciao ${user.nomeCompleto.split(' ')[0]}, scambia competenze,` : 'Scambia competenze,'}{' '}
-            <span className="highlight-text">condividi valore</span>
-          </h1>
-          <p className="hero-subtext">
-            Nel nostro quartiere un'ora di lezione vale esattamente quanto un'ora di supporto pratico o digitale.
-            Esplora le offerte dei tuoi vicini e valorizza il tempo della comunità!
-          </p>
-          <div className="hero-stats-row">
-            <div className="hero-stat-item">
-              <span className="hero-stat-num">{categorie.length || '6+'}</span>
-              <span className="hero-stat-desc">Categorie Attive</span>
-            </div>
-            <div className="hero-stat-item">
-              <span className="hero-stat-num">1h = 1h</span>
-              <span className="hero-stat-desc">Regola di Equità</span>
-            </div>
-            <div className="hero-stat-item">
-              <span className="hero-stat-num">100%</span>
-              <span className="hero-stat-desc">Scambio Solidale</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-mini-card hero-mini-card--1">
-            <span className="mini-icon">📚</span>
-            <div>
-              <strong>Ripetizioni di inglese</strong>
-              <small>Alice · 1h</small>
-            </div>
-          </div>
-          <div className="hero-coin">1h</div>
-          <div className="hero-mini-card hero-mini-card--3">⇄ scambio equo</div>
-          <div className="hero-mini-card hero-mini-card--2">
-            <span className="mini-icon">🔧</span>
-            <div>
-              <strong>Riparazione bici</strong>
-              <small>Bob · 1h</small>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="page-header">
+        <h1>Bacheca Offerte</h1>
+        <p>Consulta le disponibilità dei membri della comunità o cerca per categoria e parole chiave.</p>
+      </div>
 
       {/* Componente Fratello 1: FiltriOfferte */}
       <FiltriOfferte

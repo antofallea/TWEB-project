@@ -53,7 +53,7 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
             {segnalazione.stato}
           </span>
         </div>
-        <span className="data-text">📅 {formatDate(segnalazione.createdAt)}</span>
+        <span className="data-text">{formatDate(segnalazione.createdAt)}</span>
       </div>
 
       <div className="segnalazione-body">
@@ -63,12 +63,12 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
         </p>
 
         <div className="segnalazione-meta">
-          <span className="meta-chip">👤 Inviata da <strong>{segnalazione.segnalanteNome}</strong></span>
+          <span className="meta-chip">Inviata da: <strong>{segnalazione.segnalanteNome}</strong></span>
           {segnalazione.offertaId && (
-            <span className="meta-chip">📦 Offerta <strong>#{segnalazione.offertaId}</strong></span>
+            <span className="meta-chip">Offerta: <strong>#{segnalazione.offertaId}</strong></span>
           )}
           {segnalazione.utenteOggettoId && (
-            <span className="meta-chip">🙍 Utente <strong>#{segnalazione.utenteOggettoId}</strong></span>
+            <span className="meta-chip">Utente segnalato: <strong>#{segnalazione.utenteOggettoId}</strong></span>
           )}
         </div>
 
@@ -84,7 +84,7 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
             aria-busy={loading}
             onClick={handleArchivia}
           >
-            📁 Archivia senza provvedimenti
+            Archivia senza provvedimenti
           </button>
 
           {segnalazione.utenteOggettoId && (
@@ -94,7 +94,7 @@ export const CardSegnalazione: React.FC<CardSegnalazioneProps> = ({ segnalazione
               disabled={loading}
               onClick={handleSospendi}
             >
-              🚫 Sospendi utente
+              Sospendi utente
             </button>
           )}
         </div>

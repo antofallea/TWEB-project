@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import type { RichiestaScambio } from '../types';
 import * as scambiApi from '../api/scambi';
-import { GlowCard } from './GlowCard';
 import { EmptyState } from './EmptyState';
-import { ScambioTimeline } from './ScambioTimeline';
 import { StarRating } from './StarRating';
 import { formatDate } from '../utils/ui';
 
@@ -71,19 +69,13 @@ export const TabInviate: React.FC<TabInviateProps> = ({
   };
 
   if (loading) {
-    return (
-      <div className="spinner-center" role="status">
-        <div className="spinner" />
-        Caricamento richieste...
-      </div>
-    );
+    return <div className="loading-state">Caricamento richieste in corso...</div>;
   }
 
   if (richieste.length === 0) {
     return (
       <EmptyState
-        icon="📤"
-        title="Nessuna richiesta"
+        title="Nessuna richiesta inviata"
         text="Non hai ancora inviato richieste di scambio per le offerte disponibili."
       />
     );
@@ -97,22 +89,21 @@ export const TabInviate: React.FC<TabInviateProps> = ({
         {richieste.map((r) => {
           const busy = actionLoadingId === r.id;
           return (
-            <GlowCard key={r.id} className="richiesta-card" data-stato={r.stato}>
+            <div key={r.id} className="card richiesta-card">
               <div className="richiesta-header">
                 <div>
                   <h4 className="richiesta-titolo">{r.offertaTitolo}</h4>
                   <p className="richiesta-mittente">
-                    Ore richieste: <span className="ore-highlight">⏱ {r.oreRichieste} ore</span>
+                    Ore richieste: <strong>{r.oreRichieste} ore</strong>
                   </p>
                 </div>
-                <span className={`stato-badge stato-${r.stato.toLowerCase()}`}>
+                <span className={`badge badge-${r.stato.toLowerCase()}`}>
                   {r.stato.replace('_', ' ')}
                 </span>
               </div>
 
               <div className="richiesta-body">
-                <span className="data-text">📅 Inviata il {formatDate(r.createdAt)}</span>
-                <ScambioTimeline stato={r.stato} firstLabel="Inviata" />
+                <p className="data-text">Inviata il {formatDate(r.createdAt)}</p>
               </div>
 
               <div className="richiesta-footer">
@@ -121,27 +112,25 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                     type="button"
                     className="btn btn-outline btn-sm"
                     disabled={busy}
-                    aria-busy={busy}
                     onClick={() => handleRitira(r.id)}
                   >
-                    ↩ Ritira richiesta
+                    Ritira richiesta
                   </button>
                 )}
 
                 {r.stato === 'ACCETTATA' && (
                   <div className="conferma-box">
                     <p className="conferma-msg">
-                      L'offerta è stata accettata! Quando il servizio è terminato, conferma lo
-                      svolgimento per trasferire le ore convenute.
+                      L'offerta è stata accettata dall'offerente. Quando il servizio è concluso,
+                      conferma lo svolgimento per trasferire le ore convenute.
                     </p>
                     <button
                       type="button"
                       className="btn btn-success"
                       disabled={busy}
-                      aria-busy={busy}
                       onClick={() => handleConferma(r.id)}
                     >
-                      {busy ? 'Conferma in corso...' : `✓ Conferma svolgimento (${r.oreRichieste}h)`}
+                      {busy ? 'Conferma in corso...' : `Conferma svolgimento (${r.oreRichieste} ore)`}
                     </button>
                   </div>
                 )}
@@ -149,16 +138,16 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                 {r.stato === 'COMPLETATA' && (
                   <div>
                     <div className="completed-row">
-                      <span className="success-text">
-                        🎉 Scambio concluso. Le ore sono state trasferite regolarmente.
-                      </span>
+                      <p className="success-text">
+                        Servizio completato. Le ore sono state trasferite regolarmente.
+                      </p>
                       {recensioneFormId !== r.id && (
                         <button
                           type="button"
                           className="btn btn-outline btn-sm"
                           onClick={() => setRecensioneFormId(r.id)}
                         >
-                          ⭐ Lascia una recensione
+                          Lascia una recensione
                         </button>
                       )}
                     </div>
@@ -166,7 +155,7 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                     {recensioneFormId === r.id && (
                       <form onSubmit={(e) => handleInviaRecensione(r.id, e)} className="form-recensione">
                         <div className="form-group">
-                          <span className="text-sm font-bold text-gray-700">Voto</span>
+                          <label>Voto</label>
                           <StarRating name={`voto-${r.id}`} value={voto} onChange={setVoto} />
                         </div>
                         <div className="form-group">
@@ -177,11 +166,11 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                             className="form-control"
                             value={commento}
                             onChange={(e) => setCommento(e.target.value)}
-                            placeholder="Come è andata l'esperienza di scambio?"
+                            placeholder="Descrivi come è andata l'esperienza..."
                           />
                         </div>
                         <div className="btn-group">
-                          <button type="submit" className="btn btn-primary btn-sm" disabled={busy} aria-busy={busy}>
+                          <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
                             Salva recensione
                           </button>
                           <button
@@ -197,7 +186,7 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                   </div>
                 )}
               </div>
-            </GlowCard>
+            </div>
           );
         })}
       </div>

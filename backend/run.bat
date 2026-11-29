@@ -1,7 +1,6 @@
 @echo off
 echo ==============================================
 echo   Avvio OraPerOra Back-end (Spring Boot 8080)
-echo   PostgreSQL su localhost:5432
 echo ==============================================
 
 if "%JAVA_HOME%"=="" (

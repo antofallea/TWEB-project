@@ -5,7 +5,6 @@ import * as offerteApi from '../api/offerte';
 import { FormPubblicaOfferta } from '../components/FormPubblicaOfferta';
 import { GlowCard } from '../components/GlowCard';
 import { PageHero } from '../components/PageHero';
-import { CountUp } from '../components/CountUp';
 import { getInitials } from '../utils/ui';
 
 const GUIDE_STEPS = [
@@ -28,7 +27,6 @@ export const ProfiloPage: React.FC = () => {
   return (
     <div className="page-container">
       <PageHero
-        icon="👤"
         eyebrow="Il tuo spazio"
         title="Il Mio Profilo"
         lead="Gestisci il tuo account e pubblica nuove offerte di servizio."
@@ -49,9 +47,9 @@ export const ProfiloPage: React.FC = () => {
         </div>
 
         <div className="profilo-saldo-box">
-          <p className="saldo-title">🪙 Il tuo Saldo Ore</p>
+          <p className="saldo-title">Il tuo Saldo Ore</p>
           <div className="saldo-number">
-            <CountUp value={user.saldoOre} />
+            <span>{user.saldoOre}</span>
             <span>h</span>
           </div>
           <p className="saldo-tip">Offri un servizio per accumulare ore da spendere nella comunità!</p>
@@ -74,7 +72,7 @@ export const ProfiloPage: React.FC = () => {
               </li>
             ))}
           </ol>
-          <p className="guide-note">⚖️ Regola d'oro: un'ora offerta vale sempre un'ora ricevuta.</p>
+          <p className="guide-note">Regola: un'ora offerta equivale a un'ora ricevuta.</p>
         </aside>
       </div>
     </div>
