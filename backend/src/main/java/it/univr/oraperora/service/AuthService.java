@@ -39,8 +39,13 @@ public class AuthService {
         if (id == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Non autenticato");
         }
-        return utenteRepo.findById(id)
+        Utente utente = utenteRepo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utente non trovato"));
+        if (!utente.getAttivo()) {
+            session.invalidate();
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Account sospeso");
+        }
+        return utente;
     }
 
     public void saveInSession(HttpSession session, Utente utente) {

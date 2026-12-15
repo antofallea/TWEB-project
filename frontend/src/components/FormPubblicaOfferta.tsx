@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
 
@@ -13,11 +13,17 @@ export const FormPubblicaOfferta: React.FC<FormPubblicaOffertaProps> = ({
 }) => {
   const [titolo, setTitolo] = useState('');
   const [descrizione, setDescrizione] = useState('');
-  const [categoriaId, setCategoriaId] = useState<number>(categorie[0]?.id || 1);
+  const [categoriaId, setCategoriaId] = useState<number>(categorie[0]?.id || 0);
   const [oreStimate, setOreStimate] = useState<number>(1.0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    if (categorie.length > 0 && !categorie.some((c) => c.id === categoriaId)) {
+      setCategoriaId(categorie[0].id);
+    }
+  }, [categorie, categoriaId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

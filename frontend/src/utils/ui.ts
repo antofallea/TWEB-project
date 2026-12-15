@@ -15,6 +15,3 @@ export const formatDateTime = (iso: string): string =>
     hour: '2-digit',
     minute: '2-digit',
   });
-
-export const prefersReducedMotion = (): boolean =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;

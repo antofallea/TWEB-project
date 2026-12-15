@@ -131,7 +131,8 @@ public class ScambioController {
                 "richiedenteId", r.getRichiedente().getId(),
                 "richiedenteNome", r.getRichiedente().getNomeCompleto(),
                 "offertaId", r.getOfferta().getId(),
-                "offertaTitolo", r.getOfferta().getTitolo()
+                "offertaTitolo", r.getOfferta().getTitolo(),
+                "recensita", scambioService.hasRecensione(r)
         );
     }
 }

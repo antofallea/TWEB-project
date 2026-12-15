@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
-import { GlowCard } from './GlowCard';
 
 interface GestioneCategorieProps {
   categorie: Categoria[];
@@ -55,10 +54,10 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
 
   return (
     <div className="gestione-categorie">
-      <GlowCard className="categorie-form-card">
+      <div className="card categorie-form-card">
         <h3>Nuova Categoria di Servizio</h3>
-        {success && <div className="alert alert-success" role="status">{success}</div>}
-        {error && <div className="alert alert-danger" role="alert">{error}</div>}
+        {success && <div className="alert alert-success">{success}</div>}
+        {error && <div className="alert alert-danger">{error}</div>}
 
         <form onSubmit={handleCreaCategoria} className="categorie-form">
           <div className="form-group">
@@ -86,13 +85,13 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             />
           </div>
 
-          <button type="submit" className="btn btn-secondary" disabled={loading} aria-busy={loading}>
+          <button type="submit" className="btn btn-secondary" disabled={loading}>
             {loading ? 'Creazione in corso...' : 'Aggiungi Categoria'}
           </button>
         </form>
-      </GlowCard>
+      </div>
 
-      <GlowCard className="categorie-list-card">
+      <div className="card categorie-list-card">
         <h3>Elenco Categorie Attive ({categorie.length})</h3>
         <div className="table-responsive-wrapper">
           <table className="table table--stack">
@@ -124,7 +123,7 @@ export const GestioneCategorie: React.FC<GestioneCategorieProps> = ({ categorie,
             </tbody>
           </table>
         </div>
-      </GlowCard>
+      </div>
     </div>
   );
 };

@@ -3,8 +3,6 @@ import React from 'react';
 interface EmptyStateProps {
   title: string;
   text?: string;
-  icon?: string;
-  variant?: string;
   children?: React.ReactNode;
 }
 

@@ -30,8 +30,6 @@ public class ModerazioneService {
         this.utenteRepo = utenteRepo;
     }
 
-    // ── Segnalazioni ──────────────────────────────────────────────────────────
-
     public List<Segnalazione> getSegnalazioni(String stato) {
         if (stato == null || stato.isBlank()) {
             return segnalazioneRepo.findAllByOrderByCreatedAtDesc();
@@ -77,8 +75,6 @@ public class ModerazioneService {
         return segnalazioneRepo.save(s);
     }
 
-    // ── Gestione utenti ───────────────────────────────────────────────────────
-
     @Transactional
     public Utente sospendiUtente(Long id) {
         Utente utente = utenteRepo.findById(id)
@@ -94,8 +90,6 @@ public class ModerazioneService {
         utente.setAttivo(true);
         return utenteRepo.save(utente);
     }
-
-    // ── Categorie ─────────────────────────────────────────────────────────────
 
     public List<Categoria> getCategorie() {
         return categoriaRepo.findAll();
@@ -119,7 +113,7 @@ public class ModerazioneService {
         }
         if (offertaRepo.existsByCategoriaId(id)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Impossibile eliminare: esistono offerte attive in questa categoria");
+                    "Impossibile eliminare: esistono offerte collegate a questa categoria");
         }
         categoriaRepo.deleteById(id);
     }

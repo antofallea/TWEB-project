@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import type { Segnalazione, Categoria, StatoSegnalazione } from '../types';
 import * as moderazioneApi from '../api/moderazione';
@@ -25,7 +25,7 @@ export const ModeratorePage: React.FC = () => {
   const [categorie, setCategorie] = useState<Categoria[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchSegnalazioni = useCallback(async () => {
+  const fetchSegnalazioni = async () => {
     setLoading(true);
     try {
       const data = await moderazioneApi.getSegnalazioni(
@@ -37,26 +37,29 @@ export const ModeratorePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [statoFiltro]);
+  };
 
-  const fetchCategorie = useCallback(async () => {
+  const fetchCategorie = async () => {
     try {
       const data = await offerteApi.getCategorie();
       setCategorie(data);
     } catch (err) {
       console.error('Errore caricamento categorie:', err);
     }
-  }, []);
+  };
 
   useEffect(() => {
     fetchSegnalazioni();
+  }, [statoFiltro]);
+
+  useEffect(() => {
     fetchCategorie();
-  }, [fetchSegnalazioni, fetchCategorie]);
+  }, []);
 
   if (user?.ruolo !== 'MODERATORE') {
     return (
       <div className="page-container">
-        <div className="alert alert-danger" role="alert">
+        <div className="alert alert-danger">
           Accesso riservato: solo gli utenti con ruolo MODERATORE possono accedere a questa sezione.
         </div>
       </div>
@@ -66,13 +69,11 @@ export const ModeratorePage: React.FC = () => {
   return (
     <div className="page-container moderatore-page">
       <PageHero
-        eyebrow={`Moderatore · ${user.nomeCompleto}`}
-        title="Pannello di Moderazione"
-        lead="Gestione della sicurezza della comunità, delle segnalazioni e delle categorie di servizio."
+        title="Pannello Moderatore"
+        lead="Gestione delle segnalazioni e delle categorie."
       />
 
       <TabsNav
-        label="Sezioni di moderazione"
         active={activeTab}
         onChange={setActiveTab}
         tabs={[
@@ -81,18 +82,17 @@ export const ModeratorePage: React.FC = () => {
         ]}
       />
 
-      <div className="tab-pane-container" role="tabpanel" key={activeTab}>
+      <div className="tab-pane-container" key={activeTab}>
         {activeTab === 'segnalazioni' && (
           <div className="segnalazioni-tab">
             <div className="filtro-stato-bar">
-              <span className="toolbar-label" id="filtro-stato-label">Filtra per stato</span>
-              <div className="chip-group" role="group" aria-labelledby="filtro-stato-label">
+              <span className="toolbar-label">Filtra per stato</span>
+              <div className="chip-group">
                 {STATO_FILTRI.map((f) => (
                   <button
                     key={f.label}
                     type="button"
-                    className="chip"
-                    aria-pressed={statoFiltro === f.value}
+                    className={`chip ${statoFiltro === f.value ? 'active' : ''}`}
                     onClick={() => setStatoFiltro(f.value)}
                   >
                     {f.label}
@@ -102,7 +102,7 @@ export const ModeratorePage: React.FC = () => {
             </div>
 
             {loading ? (
-              <div className="spinner-center" role="status">
+              <div className="spinner-center">
                 <div className="spinner" />
                 Caricamento segnalazioni...
               </div>

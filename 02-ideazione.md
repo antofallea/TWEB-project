@@ -1,4 +1,4 @@
-# OraPerOra – Ideazione
+# OraPerOra - Ideazione
 
 ## Scenari
 
@@ -70,7 +70,7 @@ Gli attori sono due: il **membro** (che può offrire e richiedere servizi) e il 
 
 Per il proof-of-concept propongo di implementare i casi d'uso seguenti, perché insieme mostrano le idee essenziali dell'applicazione e coprono i requisiti minimi.
 
-1. **Ciclo completo di uno scambio** (membro): esplorare le offerte (libera, per categoria, per ricerca) → richiedere un servizio → accettare o rifiutare → confermare lo svolgimento con aggiornamento del saldo. È il cuore dell'applicazione, con logica che deve stare lato server (il saldo non può essere deciso dal client) e permette di mostrare la comunicazione tra componenti e l'aggiornamento di dati visualizzati altrove nella pagina.
+1. **Ciclo completo di uno scambio** (membro): esplorare le offerte (libera, per categoria, per ricerca) -> richiedere un servizio -> accettare o rifiutare -> confermare lo svolgimento con aggiornamento del saldo. È il cuore dell'applicazione, con logica che deve stare lato server (il saldo non può essere deciso dal client) e permette di mostrare la comunicazione tra componenti e l'aggiornamento di dati visualizzati altrove nella pagina.
 2. **Gestione delle segnalazioni** (moderatore): segnalare (membro) ed esaminare e gestire (moderatore). Serve a mostrare due ruoli con permessi diversi, richiesti dalla traccia.
 
 Insieme ai casi d'uso di contorno necessari (login, consultazione del saldo, pubblicazione di un'offerta), si ottiene un prototipo con:

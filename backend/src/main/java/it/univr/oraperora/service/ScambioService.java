@@ -41,6 +41,15 @@ public class ScambioService {
     /** Crea una nuova richiesta di scambio. */
     @Transactional
     public RichiestaScambio creaRichiesta(Utente richiedente, Long offertaId, Double ore) {
+        if (richiedente.getRuolo() != Utente.Ruolo.MEMBRO) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Solo i membri possono richiedere servizi");
+        }
+        if (ore == null || ore <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le ore richieste devono essere maggiori di zero");
+        }
+        if (richiedente.getSaldoOre() < ore) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Saldo ore insufficiente");
+        }
         Offerta offerta = offertaRepo.findById(offertaId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Offerta non trovata"));
 
@@ -58,7 +67,7 @@ public class ScambioService {
         return richiestaRepo.save(richiesta);
     }
 
-    /** L'offerente accetta la richiesta — controlla il saldo del richiedente. */
+    /** L'offerente accetta la richiesta e controlla il saldo del richiedente. */
     @Transactional
     public RichiestaScambio accetta(Long id, Utente offerente) {
         RichiestaScambio richiesta = getRichiestaById(id);
@@ -96,7 +105,7 @@ public class ScambioService {
 
     /**
      * Il richiedente conferma che il servizio è stato svolto.
-     * Trasferisce le ore: richiedente → offerente.
+     * Trasferisce le ore: richiedente -> offerente.
      */
     @Transactional
     public RichiestaScambio confermaCompletamento(Long id, Utente richiedente) {
@@ -105,6 +114,9 @@ public class ScambioService {
         checkStato(richiesta, RichiestaScambio.Stato.ACCETTATA);
 
         Double ore = richiesta.getOreRichieste();
+        if (richiedente.getSaldoOre() < ore) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Saldo insufficiente per confermare lo scambio");
+        }
         Utente offerente = richiesta.getOfferta().getOfferente();
 
         // Scala ore al richiedente
@@ -129,6 +141,10 @@ public class ScambioService {
         return transazioneRepo.findByUtenteOrderByTimestampDesc(utente);
     }
 
+    public boolean hasRecensione(RichiestaScambio richiesta) {
+        return recensioneRepo.existsByRichiesta(richiesta);
+    }
+
     /** Lascia una recensione su uno scambio completato. */
     @Transactional
     public Recensione creaRecensione(Long richiestaId, Utente autore, Integer voto, String commento) {
@@ -150,8 +166,6 @@ public class ScambioService {
         rec.setCommento(commento);
         return recensioneRepo.save(rec);
     }
-
-    // ── helpers ─────────────────────────────────────────────────────────────────
 
     private RichiestaScambio getRichiestaById(Long id) {
         return richiestaRepo.findById(id)

@@ -42,6 +42,12 @@ public class OffertaService {
 
     /** Pubblica una nuova offerta. */
     public Offerta pubblica(Utente offerente, Long categoriaId, String titolo, String descrizione, Double ore) {
+        if (titolo == null || titolo.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Titolo obbligatorio");
+        }
+        if (ore == null || ore <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le ore devono essere maggiori di zero");
+        }
         var categoria = categoriaRepo.findById(categoriaId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria non trovata"));
 

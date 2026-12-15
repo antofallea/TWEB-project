@@ -25,8 +25,6 @@ public class ModerazioneController {
         this.authService = authService;
     }
 
-    // ── Segnalazioni ──────────────────────────────────────────────────────────
-
     /**
      * GET /api/segnalazioni?stato=APERTA
      * Solo MODERATORE può vedere tutte le segnalazioni.
@@ -74,8 +72,6 @@ public class ModerazioneController {
         return ResponseEntity.ok(segnalazioneToDto(moderazioneService.archiviaSegnalazione(id)));
     }
 
-    // ── Gestione utenti ───────────────────────────────────────────────────────
-
     /** PATCH /api/utenti/{id}/sospendi */
     @PatchMapping("/utenti/{id}/sospendi")
     public ResponseEntity<?> sospendi(@PathVariable Long id, HttpSession session) {
@@ -91,8 +87,6 @@ public class ModerazioneController {
         Utente u = moderazioneService.riattivaUtente(id);
         return ResponseEntity.ok(Map.of("id", u.getId(), "attivo", u.getAttivo()));
     }
-
-    // ── Categorie ─────────────────────────────────────────────────────────────
 
     /** GET /api/categorie */
     @GetMapping("/categorie")
@@ -131,8 +125,6 @@ public class ModerazioneController {
         return ResponseEntity.noContent().build();
     }
 
-    // ── helpers ───────────────────────────────────────────────────────────────
-
     private void requireModeratore(HttpSession session) {
         Utente utente = authService.currentUser(session);
         if (utente.getRuolo() != Utente.Ruolo.MODERATORE) {
@@ -149,6 +141,7 @@ public class ModerazioneController {
                 "createdAt", s.getCreatedAt().toString(),
                 "segnalanteNome", s.getSegnalante().getNomeCompleto(),
                 "offertaId", s.getOffertaOggetto() != null ? s.getOffertaOggetto().getId() : "",
+                "offertaTitolo", s.getOffertaOggetto() != null ? s.getOffertaOggetto().getTitolo() : "",
                 "utenteOggettoId", s.getUtenteOggetto() != null ? s.getUtenteOggetto().getId() : ""
         );
     }

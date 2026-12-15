@@ -11,7 +11,6 @@ interface StarRatingProps {
 export const StarRating: React.FC<StarRatingProps> = ({ value, onChange, name }) => (
   <div className="flex flex-wrap items-center">
     <fieldset className="star-rating">
-      <legend className="visually-hidden">Voto da 1 a 5 stelle</legend>
       {[5, 4, 3, 2, 1].map((n) => (
         <React.Fragment key={n}>
           <input
@@ -23,11 +22,11 @@ export const StarRating: React.FC<StarRatingProps> = ({ value, onChange, name })
             onChange={() => onChange(n)}
           />
           <label htmlFor={`${name}-${n}`} title={`${n}/5 ${LABELS[n - 1]}`}>
-            ★<span className="visually-hidden">{n} stelle</span>
+            ★
           </label>
         </React.Fragment>
       ))}
     </fieldset>
-    <span className="star-rating-hint" aria-live="polite">{value}/5 · {LABELS[value - 1]}</span>
+    <span className="star-rating-hint">{value}/5 - {LABELS[value - 1]}</span>
   </div>
 );

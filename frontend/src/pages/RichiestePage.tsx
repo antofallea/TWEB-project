@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { RichiestaScambio } from '../types';
 import * as scambiApi from '../api/scambi';
 import { useAuth } from '../contexts/AuthContext';
@@ -7,10 +7,6 @@ import { TabInviate } from '../components/TabInviate';
 import { PageHero } from '../components/PageHero';
 import { TabsNav } from '../components/TabsNav';
 
-/**
- * RichiestePage:
- * Gestisce il ciclo di vita degli scambi per il membro (richieste inviate e ricevute).
- */
 export const RichiestePage: React.FC = () => {
   const { refreshUser } = useAuth();
   const [activeTab, setActiveTab] = useState<'ricevute' | 'inviate'>('ricevute');
@@ -19,7 +15,7 @@ export const RichiestePage: React.FC = () => {
   const [inviate, setInviate] = useState<RichiestaScambio[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchTutto = useCallback(async () => {
+  const fetchTutto = async () => {
     setLoading(true);
     try {
       const [rRicevute, rInviate] = await Promise.all([
@@ -33,29 +29,25 @@ export const RichiestePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  };
 
   useEffect(() => {
     fetchTutto();
-  }, [fetchTutto]);
+  }, []);
 
   const handleExchangeConfirmed = async () => {
-    // 1. Rinfresca il saldo ore globale (aggiorna la NavBar SaldoBadge contemporaneamente)
     await refreshUser();
-    // 2. Ricarica le richieste per aggiornare lo stato a COMPLETATA
     await fetchTutto();
   };
 
   return (
     <div className="page-container richieste-page">
       <PageHero
-        eyebrow="Scambi di tempo"
         title="I Miei Scambi"
-        lead="Segui le richieste ricevute sui tuoi servizi e quelle che hai inviato ad altri membri."
+        lead="Gestisci le richieste ricevute e quelle inviate."
       />
 
       <TabsNav
-        label="Tipo di richieste"
         active={activeTab}
         onChange={setActiveTab}
         tabs={[
@@ -64,7 +56,7 @@ export const RichiestePage: React.FC = () => {
         ]}
       />
 
-      <div className="tab-pane-container" role="tabpanel" key={activeTab}>
+      <div className="tab-pane-container" key={activeTab}>
         {activeTab === 'ricevute' ? (
           <TabRicevute
             richieste={ricevute}

@@ -3,7 +3,6 @@ import { useAuth } from '../contexts/AuthContext';
 import type { Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
 import { FormPubblicaOfferta } from '../components/FormPubblicaOfferta';
-import { GlowCard } from '../components/GlowCard';
 import { PageHero } from '../components/PageHero';
 import { getInitials } from '../utils/ui';
 
@@ -27,13 +26,12 @@ export const ProfiloPage: React.FC = () => {
   return (
     <div className="page-container">
       <PageHero
-        eyebrow="Il tuo spazio"
         title="Il Mio Profilo"
-        lead="Gestisci il tuo account e pubblica nuove offerte di servizio."
+        lead="Gestisci il tuo account e pubblica nuove offerte."
       />
 
-      <GlowCard className="profilo-header-card">
-        <div className="profilo-avatar-big" aria-hidden="true">{getInitials(user.nomeCompleto)}</div>
+      <div className="card profilo-header-card">
+        <div className="profilo-avatar-big">{getInitials(user.nomeCompleto)}</div>
 
         <div className="profilo-details">
           <h2>{user.nomeCompleto}</h2>
@@ -54,21 +52,18 @@ export const ProfiloPage: React.FC = () => {
           </div>
           <p className="saldo-tip">Offri un servizio per accumulare ore da spendere nella comunità!</p>
         </div>
-      </GlowCard>
+      </div>
 
       <div className="profilo-grid">
         <FormPubblicaOfferta categorie={categorie} onSuccess={refreshUser} />
 
-        <aside className="guide-card" aria-labelledby="guide-title">
-          <h3 id="guide-title">Come funziona</h3>
+        <aside className="guide-card">
+          <h3>Come funziona</h3>
           <ol className="guide-steps">
             {GUIDE_STEPS.map((s) => (
               <li key={s.title}>
-                <span className="step-num" aria-hidden="true" />
-                <div>
-                  <strong>{s.title}</strong>
-                  <p>{s.text}</p>
-                </div>
+                <strong>{s.title}</strong>
+                <p>{s.text}</p>
               </li>
             ))}
           </ol>

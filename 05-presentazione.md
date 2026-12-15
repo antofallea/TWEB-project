@@ -1,4 +1,4 @@
-# OraPerOra – Presentazione del Progetto (Slide Outline)
+# OraPerOra - Presentazione del Progetto (Slide Outline)
 
 > Template per la presentazione di 20-30 minuti all'esame orale di Tecnologie Web (TWEB).  
 > Include i punti salienti, il copione suggerito per ciascuna slide e la guida alla demo pratica.
@@ -6,8 +6,8 @@
 ---
 
 ## Slide 1: Titolo e Introduzione
-- **Titolo:** OraPerOra – Banca del Tempo Digitale di Quartiere
-- **Sottotitolo:** Progetto di Tecnologie Web (TWEB) – A.A. 2024/2025
+- **Titolo:** OraPerOra - Banca del Tempo Digitale di Quartiere
+- **Sottotitolo:** Progetto di Tecnologie Web (TWEB) - A.A. 2024/2025
 - **Candidati:** [Nome e Cognome Studente / Coppia]
 - **Stack Tecnologico:** Spring Boot 3.3 (Back-end) + React 19 / TypeScript / Vite (Front-end) + PostgreSQL / H2
 
@@ -44,7 +44,7 @@
   - `Utente`: credenziali, anagrafica, ruolo (`MEMBRO`, `MODERATORE`), stato (`attivo`) e `saldoOre`.
   - `Categoria`: tassonomia dei servizi offerti.
   - `Offerta`: annuncio con titolo, descrizione, ore stimate, offerente e categoria.
-  - `RichiestaScambio`: ciclo di vita (`IN_ATTESA` → `ACCETTATA` → `COMPLETATA` o `RIFIUTATA`/`RITIRATA`).
+  - `RichiestaScambio`: ciclo di vita (`IN_ATTESA` -> `ACCETTATA` -> `COMPLETATA` o `RIFIUTATA`/`RITIRATA`).
   - `TransazioneOre`: traccia storica immutabile dei movimenti (`CREDITO`, `DEBITO`, `BENVENUTO`).
   - `Segnalazione`: ticket di vigilanza creato dai membri per il moderatore.
   - `Recensione`: valutazione qualitativa (1-5 stelle e commento) a scambio concluso.
@@ -53,11 +53,11 @@
 
 ## Slide 5: Dettagli Implementativi Front-End (React + TypeScript)
 - **Componenti custom (zero librerie UI di terze parti):**
-  - Oltre 15 componenti interattivi sviluppati ad-hoc con HTML5 semantico e SCSS/Tailwind.
-- **Requisito: Comunicazione tra componenti fratelli:**
+  - Oltre 15 componenti realizzati a mano in React + TypeScript con HTML e CSS puro (`styles.css`).
+- **Comunicazione tra componenti fratelli:**
   - `FiltriOfferte` comunica i cambi di ricerca e categoria al componente genitore `OffertePage`, che ri-esegue la fetch e aggiorna il fratello `ListaOfferte`.
-- **Requisito: Aggiornamento contemporaneo di viste su schermo:**
-  - Al click di "Conferma svolgimento" nella schermata scambi (`TabInviate`), la transazione viene validata dal server e il trigger `refreshUser()` aggiorna istantaneamente il widget `SaldoBadge` nella `NavBar` sempre visibile in cima alla pagina.
+- **Aggiornamento contemporaneo di viste su schermo:**
+  - Al click di "Conferma svolgimento" nella schermata scambi (`TabInviate`), la transazione viene validata dal server e la chiamata `refreshUser()` aggiorna istantaneamente il saldo ore nella `NavBar` sempre visibile in cima alla pagina.
 - **Form POST:**
   - Form pubblicazione offerta (`FormPubblicaOfferta`), form richiesta scambio (`FormRichiesta`), form segnalazione (`FormSegnalazione`), form recensione e login.
 
@@ -84,7 +84,7 @@
    - Esplorazione offerte con filtri in tempo reale per categoria e parola chiave.
    - Invio richiesta di scambio per "Configurazione PC" di Bob.
 2. **Accesso come secondo Membro (Bob):**
-   - Apertura de "I Miei Scambi" → Richieste Ricevute.
+   - Apertura de "I Miei Scambi" -> Richieste Ricevute.
    - Accettazione della richiesta di Alice.
 3. **Conferma dello Scambio (Alice):**
    - Alice accede e conferma lo svolgimento: mostrare l'aggiornamento automatico del saldo nella NavBar.

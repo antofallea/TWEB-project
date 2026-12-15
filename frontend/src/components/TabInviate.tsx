@@ -42,8 +42,7 @@ export const TabInviate: React.FC<TabInviateProps> = ({
     setError(null);
     try {
       await scambiApi.confermaRichiesta(id);
-      onRefresh();
-      onExchangeConfirmed();
+      await onExchangeConfirmed();
     } catch (err: any) {
       setError(err?.message || "Impossibile confermare lo svolgimento.");
     } finally {
@@ -120,9 +119,9 @@ export const TabInviate: React.FC<TabInviateProps> = ({
 
                 {r.stato === 'ACCETTATA' && (
                   <div className="conferma-box">
-                    <p className="conferma-msg">
-                      L'offerta è stata accettata dall'offerente. Quando il servizio è concluso,
-                      conferma lo svolgimento per trasferire le ore convenute.
+                    <p className="conferma-text">
+                      L'offerta è stata accettata. Quando il servizio è concluso,
+                      conferma lo svolgimento per trasferire le ore.
                     </p>
                     <button
                       type="button"
@@ -139,9 +138,9 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                   <div>
                     <div className="completed-row">
                       <p className="success-text">
-                        Servizio completato. Le ore sono state trasferite regolarmente.
+                        Servizio completato. Le ore sono state trasferite.
                       </p>
-                      {recensioneFormId !== r.id && (
+                      {!r.recensita && recensioneFormId !== r.id && (
                         <button
                           type="button"
                           className="btn btn-outline btn-sm"
@@ -150,10 +149,13 @@ export const TabInviate: React.FC<TabInviateProps> = ({
                           Lascia una recensione
                         </button>
                       )}
+                      {r.recensita && (
+                        <span className="help-text">Recensione già inviata</span>
+                      )}
                     </div>
 
                     {recensioneFormId === r.id && (
-                      <form onSubmit={(e) => handleInviaRecensione(r.id, e)} className="form-recensione">
+                      <form onSubmit={(e) => handleInviaRecensione(r.id, e)} className="recensione-form">
                         <div className="form-group">
                           <label>Voto</label>
                           <StarRating name={`voto-${r.id}`} value={voto} onChange={setVoto} />

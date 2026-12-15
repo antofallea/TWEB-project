@@ -1,4 +1,4 @@
-// ─── Domain Types (aligned with Spring Boot DTOs) ──────────────────────────
+// Tipi di dominio
 
 export type Ruolo = 'MEMBRO' | 'MODERATORE';
 
@@ -46,6 +46,7 @@ export interface RichiestaScambio {
   richiedenteNome: string;
   offertaId: number;
   offertaTitolo: string;
+  recensita?: boolean;
 }
 
 export interface Transazione {
@@ -65,6 +66,7 @@ export interface Segnalazione {
   createdAt: string;
   segnalanteNome: string;
   offertaId?: number | string;
+  offertaTitolo?: string;
   utenteOggettoId?: number | string;
 }
 
@@ -75,7 +77,7 @@ export interface Recensione {
   createdAt?: string;
 }
 
-// ─── API Payload Types ────────────────────────────────────────────────────────
+// Payload per le chiamate API
 
 export interface LoginPayload {
   username: string;

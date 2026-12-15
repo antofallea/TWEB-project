@@ -35,7 +35,7 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("message", "Logout effettuato"));
     }
 
-    /** GET /api/auth/me — restituisce l'utente corrente */
+    /** GET /api/auth/me - restituisce l'utente corrente */
     @GetMapping("/me")
     public ResponseEntity<?> me(HttpSession session) {
         Utente utente = authService.currentUser(session);

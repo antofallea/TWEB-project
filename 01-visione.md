@@ -1,4 +1,4 @@
-# OraPerOra – Visione
+# OraPerOra - Visione
 
 **Applicazione:** OraPerOra è una "banca del tempo" digitale di quartiere. Gli iscritti mettono a disposizione piccole competenze o servizi (ripetizioni, piccole riparazioni, aiuto con lo smartphone, accompagnamento a una visita, traduzioni) e li scambiano con quelli degli altri usando come unica moneta il tempo: un'ora offerta vale un'ora ricevuta, qualunque sia l'attività. L'applicazione tiene traccia del saldo orario di ciascuno e di tutti gli scambi concordati.
 

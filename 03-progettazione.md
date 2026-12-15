@@ -1,4 +1,4 @@
-# OraPerOra – Progettazione
+# OraPerOra - Progettazione
 
 > Banca del tempo digitale di quartiere  
 > Stack: **Spring Boot** (back-end) + **React + TypeScript + Vite** (front-end)
@@ -77,8 +77,7 @@ erDiagram
     UTENTE ||--o{ RECENSIONE : "scrive"
 ```
 
-> [!NOTE]
-> `OFFERTA.offerente` e `RICHIESTA_SCAMBIO.richiedente` sono FK verso `UTENTE` — omesse dall'ER per leggibilità; sono modellate come `@ManyToOne` in JPA.
+> `OFFERTA.offerente` e `RICHIESTA_SCAMBIO.richiedente` sono FK verso `UTENTE`, omesse dall'ER per leggibilità e modellate come `@ManyToOne` in JPA.
 
 ---
 
@@ -159,7 +158,7 @@ classDiagram
     }
 
     class OffertaController {
-        +getAll(categoria, search, page) ResponseEntity
+        +getAll(categoria, search) ResponseEntity
         +getById(id) ResponseEntity
         +create(dto) ResponseEntity
         +remove(id) ResponseEntity
@@ -244,8 +243,8 @@ classDiagram
 
 ```mermaid
 flowchart LR
-    Membro(["👤 Membro"])
-    Moderatore(["🛡️ Moderatore"])
+    Membro(["Membro"])
+    Moderatore(["Moderatore"])
 
     subgraph UC_Auth["Autenticazione"]
         UC1["Login / Logout"]
@@ -304,7 +303,7 @@ flowchart LR
 
 ---
 
-## 4. Diagramma di Sequenza – Ciclo Completo di uno Scambio
+## 4. Diagramma di Sequenza - Ciclo Completo di uno Scambio
 
 ```mermaid
 sequenceDiagram
@@ -356,7 +355,7 @@ sequenceDiagram
 
 ---
 
-## 5. Diagramma di Stato – RichiestaScambio
+## 5. Diagramma di Stato - RichiestaScambio
 
 ```mermaid
 stateDiagram-v2
@@ -364,7 +363,7 @@ stateDiagram-v2
     IN_ATTESA --> ACCETTATA : Offerente accetta\n(saldo sufficiente)
     IN_ATTESA --> RIFIUTATA : Offerente rifiuta
     IN_ATTESA --> RITIRATA : Richiedente ritira
-    ACCETTATA --> COMPLETATA : Richiedente conferma svolgimento\n(→ trasferimento ore)
+    ACCETTATA --> COMPLETATA : Richiedente conferma svolgimento\n(-> trasferimento ore)
     RIFIUTATA --> [*]
     RITIRATA --> [*]
     COMPLETATA --> [*]
@@ -372,59 +371,59 @@ stateDiagram-v2
 
 ---
 
-## 6. Architettura Applicativa (C4 – Livello Contenitori)
+## 6. Architettura Applicativa (C4 - Livello Contenitori)
 
 ```mermaid
 flowchart TD
     subgraph Browser["Browser / Smartphone"]
-        FE["⚛️ React SPA\n(TypeScript + Vite)\nPorta: 5173 in dev"]
+        FE["React SPA\n(TypeScript + Vite)\nPorta: 5173 in dev"]
     end
 
     subgraph Server["Server"]
-        BE["🍃 Spring Boot\n(REST API)\nPorta: 8080"]
-        DB[("🗄️ H2 / PostgreSQL\nDB Relazionale")]
+        BE["Spring Boot\n(REST API)\nPorta: 8080"]
+        DB[("H2 / PostgreSQL\nDB Relazionale")]
     end
 
     FE -- "HTTP/JSON REST\n(fetch API)" --> BE
     BE -- "JPA / Hibernate" --> DB
 ```
 
-> [!IMPORTANT]
-> In development: CORS configurato in Spring per accettare `http://localhost:5173`.  
+> **Nota:**
+> In development: CORS configurato in Spring per accettare `http://localhost:5173`.
 > In produzione: front-end servito come static build dallo stesso server Spring, oppure separati dietro reverse proxy (Nginx).
 
 ---
 
-## 7. Route API – Mappa Completa
+## 7. Route API - Mappa Completa
 
 | Metodo | Path | Auth | Descrizione |
 |--------|------|------|-------------|
-| `POST` | `/api/auth/login` | — | Login con username + password |
-| `POST` | `/api/auth/logout` | 🔐 | Logout, invalida sessione |
-| `GET` | `/api/auth/me` | 🔐 | Utente corrente + saldo |
-| `GET` | `/api/offerte` | 🔐 | Lista offerte (query: `categoria`, `search`, `page`) |
-| `GET` | `/api/offerte/{id}` | 🔐 | Dettaglio singola offerta |
-| `POST` | `/api/offerte` | 🔐 MEMBRO | Crea nuova offerta |
-| `DELETE` | `/api/offerte/{id}` | 🔐 MODERATORE | Rimuovi offerta |
-| `GET` | `/api/categorie` | 🔐 | Lista categorie |
-| `POST` | `/api/categorie` | 🔐 MODERATORE | Crea categoria |
-| `DELETE` | `/api/categorie/{id}` | 🔐 MODERATORE | Elimina categoria |
-| `GET` | `/api/scambi/richieste/ricevute` | 🔐 MEMBRO | Richieste ricevute |
-| `GET` | `/api/scambi/richieste/inviate` | 🔐 MEMBRO | Richieste inviate |
-| `POST` | `/api/scambi/richieste` | 🔐 MEMBRO | Crea richiesta di scambio |
-| `PATCH` | `/api/scambi/richieste/{id}/accetta` | 🔐 MEMBRO | Accetta richiesta ricevuta |
-| `PATCH` | `/api/scambi/richieste/{id}/rifiuta` | 🔐 MEMBRO | Rifiuta richiesta ricevuta |
-| `PATCH` | `/api/scambi/richieste/{id}/ritira` | 🔐 MEMBRO | Ritira richiesta inviata |
-| `PATCH` | `/api/scambi/richieste/{id}/conferma` | 🔐 MEMBRO | Conferma svolgimento (→ trasferisce ore) |
-| `GET` | `/api/scambi/storico` | 🔐 MEMBRO | Storico transazioni ore |
-| `POST` | `/api/scambi/richieste/{id}/recensione` | 🔐 MEMBRO | Lascia recensione |
-| `GET` | `/api/segnalazioni` | 🔐 MODERATORE | Lista segnalazioni (query: `stato`) |
-| `POST` | `/api/segnalazioni` | 🔐 MEMBRO | Crea segnalazione |
-| `PATCH` | `/api/segnalazioni/{id}/archivia` | 🔐 MODERATORE | Archivia segnalazione |
-| `PATCH` | `/api/utenti/{id}/sospendi` | 🔐 MODERATORE | Sospendi utente |
-| `PATCH` | `/api/utenti/{id}/riattiva` | 🔐 MODERATORE | Riattiva utente |
+| `POST` | `/api/auth/login` | - | Login con username e password |
+| `POST` | `/api/auth/logout` | Autenticato | Logout, invalida sessione |
+| `GET` | `/api/auth/me` | Autenticato | Utente corrente + saldo |
+| `GET` | `/api/offerte` | Autenticato | Lista offerte (query: `categoria`, `search`) |
+| `GET` | `/api/offerte/{id}` | Autenticato | Dettaglio singola offerta |
+| `POST` | `/api/offerte` | MEMBRO | Crea nuova offerta |
+| `DELETE` | `/api/offerte/{id}` | MODERATORE | Rimuovi offerta |
+| `GET` | `/api/categorie` | Autenticato | Lista categorie |
+| `POST` | `/api/categorie` | MODERATORE | Crea categoria |
+| `DELETE` | `/api/categorie/{id}` | MODERATORE | Elimina categoria |
+| `GET` | `/api/scambi/richieste/ricevute` | MEMBRO | Richieste ricevute |
+| `GET` | `/api/scambi/richieste/inviate` | MEMBRO | Richieste inviate |
+| `POST` | `/api/scambi/richieste` | MEMBRO | Crea richiesta di scambio |
+| `PATCH` | `/api/scambi/richieste/{id}/accetta` | MEMBRO | Accetta richiesta ricevuta |
+| `PATCH` | `/api/scambi/richieste/{id}/rifiuta` | MEMBRO | Rifiuta richiesta ricevuta |
+| `PATCH` | `/api/scambi/richieste/{id}/ritira` | MEMBRO | Ritira richiesta inviata |
+| `PATCH` | `/api/scambi/richieste/{id}/conferma` | MEMBRO | Conferma svolgimento (trasferisce ore) |
+| `GET` | `/api/scambi/storico` | MEMBRO | Storico transazioni ore |
+| `POST` | `/api/scambi/richieste/{id}/recensione` | MEMBRO | Lascia recensione |
+| `GET` | `/api/segnalazioni` | MODERATORE | Lista segnalazioni (query: `stato`) |
+| `POST` | `/api/segnalazioni` | MEMBRO | Crea segnalazione |
+| `PATCH` | `/api/segnalazioni/{id}/archivia` | MODERATORE | Archivia segnalazione |
+| `PATCH` | `/api/utenti/{id}/sospendi` | MODERATORE | Sospendi utente |
+| `PATCH` | `/api/utenti/{id}/riattiva` | MODERATORE | Riattiva utente |
 
-> **Totale route escluso login/logout/me: 22** — abbondantemente sopra il minimo di 12.
+> **Totale route escluso login/logout/me: 21** (oltre il minimo richiesto di 12).
 
 ---
 
@@ -433,10 +432,10 @@ flowchart TD
 ```mermaid
 flowchart TD
     App --> AuthProvider
-    App --> Router
+    App --> BrowserRouter
 
-    Router --> LoginPage
-    Router --> MainLayout
+    BrowserRouter --> LoginPage
+    BrowserRouter --> MainLayout
 
     MainLayout --> NavBar
     MainLayout --> Outlet
@@ -449,56 +448,57 @@ flowchart TD
 
     OffertePage --> FiltriOfferte
     OffertePage --> ListaOfferte
+    OffertePage --> DettaglioOffertaModal
     ListaOfferte --> CardOfferta
-    CardOfferta --> DettaglioOffertaModal
+    ListaOfferte --> EmptyState
     DettaglioOffertaModal --> FormRichiesta
-    DettaglioOffertaModal --> ListaRecensioni
+    DettaglioOffertaModal --> FormSegnalazione
 
+    RichiestePage --> PageHero
+    RichiestePage --> TabsNav
     RichiestePage --> TabRicevute
     RichiestePage --> TabInviate
-    TabRicevute --> CardRichiestaRicevuta
-    TabInviate --> CardRichiestaInviata
+    TabInviate --> StarRating
 
-    ProfiloPage --> SaldoOre
+    ProfiloPage --> PageHero
     ProfiloPage --> FormPubblicaOfferta
 
-    ModeratorePage --> ListaSegnalazioni
+    ModeratorePage --> PageHero
+    ModeratorePage --> TabsNav
+    ModeratorePage --> CardSegnalazione
     ModeratorePage --> GestioneCategorie
-    ListaSegnalazioni --> CardSegnalazione
-
-    MainLayout --> SaldoBadge
 ```
 
-> [!NOTE]
-> **Comunicazione fra componenti fratelli:**  
-> `FiltriOfferte` e `ListaOfferte` sono fratelli sotto `OffertePage`. Il filtro aggiorna lo stato in `OffertePage` (via callback), che ri-fetcha e passa i risultati a `ListaOfferte`.  
-> **Componente che aggiorna un altro visibile contemporaneamente:**  
-> Quando `DettaglioOffertaModal` invia una richiesta di scambio, `SaldoBadge` (nel `NavBar`) si aggiorna perché entrambi leggono il context di `AuthProvider`.
+> **Comunicazione fra componenti fratelli:**
+> `FiltriOfferte` e `ListaOfferte` sono fratelli sotto `OffertePage`. Il filtro aggiorna lo stato in `OffertePage` (via callback), che ri-esegue la fetch e passa i risultati aggiornati a `ListaOfferte`.
+>
+> **Componente che aggiorna un altro visibile contemporaneamente:**
+> Quando `TabInviate` conferma lo svolgimento di uno scambio (`PATCH /api/scambi/richieste/{id}/conferma`), richiama `refreshUser()` di `AuthContext`, aggiornando subito il saldo ore visualizzato nella `NavBar` in cima alla pagina.
 
 ---
 
 ## 9. Checklist Requisiti Minimi
 
-### Back-end ✅
+### Back-end
 | Requisito | Soddisfatto da |
 |-----------|---------------|
-| ≥ 12 route (escluso auth) | 22 route mappate nella tabella §7 |
-| ≥ 2 `@RestController` (escluso auth) | `OffertaController`, `ScambioController`, `ModerazioneController` |
-| ≥ 2 `@Service` (escluso auth) | `OffertaService`, `ScambioService`, `ModerazioneService` |
-| ≥ 6 `@Entity` | `Utente`, `Categoria`, `Offerta`, `RichiestaScambio`, `TransazioneOre`, `Segnalazione` (+`Recensione`) |
-| ≥ 2 ruoli con permessi diversi | `MEMBRO` e `MODERATORE` |
-| Query string params | `GET /api/offerte?categoria=&search=&page=`, `GET /api/segnalazioni?stato=` |
+| >= 12 route (escluso auth) | 21 route mappate nella tabella al punto 7 |
+| >= 2 `@RestController` (escluso auth) | `OffertaController`, `ScambioController`, `ModerazioneController` |
+| >= 2 `@Service` (escluso auth) | `OffertaService`, `ScambioService`, `ModerazioneService` |
+| >= 6 `@Entity` | `Utente`, `Categoria`, `Offerta`, `RichiestaScambio`, `TransazioneOre`, `Segnalazione`, `Recensione` |
+| >= 2 ruoli con permessi diversi | `MEMBRO` e `MODERATORE` |
+| Query string params | `GET /api/offerte?categoria=&search=`, `GET /api/segnalazioni?stato=` |
 | Path variables | `/{id}`, `/richieste/{id}/accetta`, ecc. |
-| Request body | `POST /api/offerte`, `POST /api/scambi/richieste`, `POST /api/segnalazioni` |
+| Request body | `POST /api/offerte`, `POST /api/scambi/richieste`, `POST /api/segnalazioni`, ecc. |
 
-### Front-end ✅
+### Front-end
 | Requisito | Soddisfatto da |
 |-----------|---------------|
-| TypeScript | Progetto Vite + React con `--template react-ts` |
-| HTML + CSS | Struttura JSX + stylesheet (CSS modules o Tailwind) |
-| SPA con ≥ 8 componenti | 13+ componenti nel §8 (esclusi micro-item) |
-| ≥ 2 form con POST | `FormRichiesta` (→ POST scambio), `FormPubblicaOfferta` (→ POST offerta), form segnalazione |
-| Comunicazione fratelli via genitore | `FiltriOfferte` ↔ `OffertePage` ↔ `ListaOfferte` |
-| Componente aggiorna un altro visibile | Conferma scambio in `CardRichiestaRicevuta` → aggiorna `SaldoBadge` |
-| Login per ≥ 2 tipologie utente | `MEMBRO` e `MODERATORE` con viste diverse |
-| Interazione con back-end (fetch) | Tutte le route del §7 |
+| TypeScript | Progetto Vite + React + TypeScript |
+| HTML + CSS | Struttura JSX + foglio di stile `styles.css` |
+| SPA con >= 8 componenti | Pagine + componenti dedicati (`NavBar`, `FiltriOfferte`, `ListaOfferte`, `CardOfferta`, `DettaglioOffertaModal`, `FormRichiesta`, `FormPubblicaOfferta`, `FormSegnalazione`, `TabRicevute`, `TabInviate`, `StarRating`, `CardSegnalazione`, `GestioneCategorie`, `TabsNav`, ecc.) |
+| >= 2 form con POST | `FormRichiesta`, `FormPubblicaOfferta`, `FormSegnalazione`, form recensione |
+| Comunicazione fratelli via genitore | `FiltriOfferte` <-> `OffertePage` <-> `ListaOfferte` |
+| Componente aggiorna un altro visibile | Conferma scambio in `TabInviate` -> aggiorna saldo ore in `NavBar` |
+| Login per >= 2 tipologie utente | `MEMBRO` e `MODERATORE` con viste e permessi diversi |
+| Interazione con back-end (fetch) | Tutte le route del punto 7 |

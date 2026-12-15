@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import type { Offerta } from '../types';
 import { FormRichiesta } from './FormRichiesta';
 import { FormSegnalazione } from './FormSegnalazione';
@@ -49,15 +48,15 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
     setTimeout(onClose, 1200);
   };
 
-  return createPortal(
+  return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div>
             <span className="categoria-tag">{offerta.categoriaNome}</span>
             <h2 className="modal-title">{offerta.titolo}</h2>
           </div>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Chiudi">
+          <button type="button" className="modal-close-btn" onClick={onClose}>
             &times;
           </button>
         </div>
@@ -137,7 +136,6 @@ export const DettaglioOffertaModal: React.FC<DettaglioOffertaModalProps> = ({
           )}
         </div>
       </div>
-    </div>,
-    document.body
+    </div>
   );
 };

@@ -1,5 +1,5 @@
 -- ============================================================
---  data.sql  –  Dati iniziali OraPerOra
+--  data.sql - Dati iniziali OraPerOra
 --  Eseguito automaticamente da Spring Boot al primo avvio.
 -- ============================================================
 

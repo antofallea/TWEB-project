@@ -16,7 +16,7 @@
     <artifactId>oraperora</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>oraperora</name>
-    <description>OraPerOra – Banca del tempo digitale di quartiere</description>
+    <description>OraPerOra - Banca del tempo digitale di quartiere</description>
 
     <properties>
         <java.version>21</java.version>

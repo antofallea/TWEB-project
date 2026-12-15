@@ -23,8 +23,8 @@ export const MainLayout: React.FC = () => {
       </main>
       <footer className="footer">
         <div className="footer-inner">
-          <p className="footer-title">OraPerOra – Banca del tempo digitale</p>
-          <p className="footer-meta">Progetto di Tecnologie Web (TWEB)</p>
+          <p className="footer-title">OraPerOra - Banca del tempo digitale</p>
+          <p className="footer-meta">Progetto di Tecnologie Web</p>
         </div>
       </footer>
     </div>

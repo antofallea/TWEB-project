@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Offerta, Categoria } from '../types';
 import * as offerteApi from '../api/offerte';
 import { useAuth } from '../contexts/AuthContext';
@@ -13,14 +13,10 @@ export const OffertePage: React.FC = () => {
   const [offerte, setOfferte] = useState<Offerta[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Stati condivisi tra i fratelli
   const [selectedCatId, setSelectedCatId] = useState<number | undefined>(undefined);
   const [searchTerm, setSearchTerm] = useState<string>('');
-
-  // Modale per il dettaglio/richiesta
   const [selectedOfferta, setSelectedOfferta] = useState<Offerta | null>(null);
 
-  // Caricamento categorie all'avvio
   useEffect(() => {
     offerteApi
       .getCategorie()
@@ -28,8 +24,7 @@ export const OffertePage: React.FC = () => {
       .catch((err) => console.error('Errore caricamento categorie:', err));
   }, []);
 
-  // Caricamento offerte filtrato
-  const fetchOfferte = useCallback(async () => {
+  const fetchOfferte = async () => {
     setLoading(true);
     try {
       const data = await offerteApi.getOfferte(selectedCatId, searchTerm);
@@ -39,11 +34,11 @@ export const OffertePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [selectedCatId, searchTerm]);
+  };
 
   useEffect(() => {
     fetchOfferte();
-  }, [fetchOfferte]);
+  }, [selectedCatId, searchTerm]);
 
   const handleResetFiltri = () => {
     setSelectedCatId(undefined);
