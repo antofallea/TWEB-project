@@ -20,9 +20,9 @@ jobs:
           java-version: "21"
           cache: "maven"
 
-      - name: Compile Spring Boot backend
+      - name: Compile and run Spring Boot tests (H2)
         working-directory: backend
-        run: mvn -B -DskipTests compile
+        run: mvn -B test
 
   frontend-build:
     runs-on: ubuntu-latest
